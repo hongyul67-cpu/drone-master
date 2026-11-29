@@ -604,12 +604,23 @@ BUILD.quiz=function(sec,step,i){
       CLEARED[step.key]=false; clearStep(step,i);   // 진행 드론을 끝까지 올린다
       var rank = score>=95?"S":(score>=85?"A":(score>=70?"B":(score>=50?"C":"D")));
       var stars = score>=95?3:(score>=75?2:(score>=50?1:0));
-      // 학습지 점수만큼 계급 점수(RP)를 준다 + 내 최고 기록 갱신
+      // 내 최고 기록 갱신 + 지금 계급 — 결과 배너에 함께 보여 준다.
+      // 공용 fx.js 에는 addRP·record·rank 가 없다(옛 함수). 예전엔 여기서 오류가 나
+      // 아래 결과 배너가 아예 안 떴다. RP 정산은 위 RankKit.award 가 이미 한다.
       var rec=null, rk=null;
-      if(window.FX){
-        FX.addRP(Math.round(score*1.5));
-        rec=FX.record("lesson_"+(CFG.id||CFG.name), score);
-        rk=FX.rank();
+      try{
+        var bk="drone_lesson_best_"+(CFG.id||CFG.name), prev=parseInt(localStorage.getItem(bk),10);
+        if(isNaN(prev)||score>prev){
+          localStorage.setItem(bk,String(score));
+          if(!isNaN(prev)) rec={isNew:true, prev:prev};
+        }
+      }catch(e){}
+      if(window.Rank){
+        try{
+          var rg=Rank.get(), rt=rg.tier;
+          rk={color:rt.c, emoji:rt.icon, name:rt.full+" · "+rg.rp+" RP",
+              next:rt.nextName, need:(rt.nextAt!=null? rt.nextAt-rg.rp : 0)};
+        }catch(e){}
       }
       setTimeout(function(){
         if(!window.FX) return;
@@ -621,7 +632,7 @@ BUILD.quiz=function(sec,step,i){
                             :"<br><span style='color:#34d399'>전부 맞혔다! 완벽하다</span>")+
                (rec&&rec.isNew?"<br><span style='color:#fbbf24;font-weight:800'>🎯 내 최고 기록 갱신! (이전 "+rec.prev+"점)</span>":"")+
                (rk?"<br><span style='color:"+rk.color+";font-weight:800'>"+rk.emoji+" "+rk.name+"</span>"
-                   +(rk.next?"<span style='color:#9db0d6'> · "+rk.next+"까지 "+rk.need+"점</span>":"")
+                   +(rk.next?"<span style='color:#9db0d6'> · "+rk.next+"까지 "+rk.need+" RP</span>":"")
                 :""),
           stars: stars,
           btn: "해설 보기 →",

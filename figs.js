@@ -391,11 +391,11 @@ var FIGS = (function () {
       ['250g', '2kg', '7kg', '25kg'].forEach(function (w, i) {
         s += line(X[i + 1], y - 30, X[i + 1], y + 26, { w: 2.4 }) + t(X[i + 1], y - 42, w, { a: 'm', b: 1, size: 15 });
       });
-      s += arrow(110, 64, 462, 64, { c: C.red, w: 2, head: 10 }) + line(110, 56, 110, 72, { c: C.red, w: 2 });
-      s += t(286, 50, '기체 신고 대상 (250g 초과)', { a: 'm', size: 14.5, b: 1, c: C.red });
+      s += arrow(206, 64, 462, 64, { c: C.red, w: 2, head: 10 }) + line(206, 56, 206, 72, { c: C.red, w: 2 });
+      s += t(334, 50, '기체 신고 대상 (2kg 초과)', { a: 'm', size: 14.5, b: 1, c: C.red });
       s += t(24, 30, '가벼움', { size: 13, c: C.sub }) + t(462, 30, '무거움', { a: 'e', size: 13, c: C.sub });
       s += t(240, 226, '무거울수록 종 숫자가 작다', { a: 'm', size: 14.5, b: 1, ans: 1 });
-      s += t(240, 250, '사업용은 무게와 관계없이 신고 · 250g 이하도 증명 필요', { a: 'm', size: 13.5, c: C.sub });
+      s += t(240, 250, '사업용은 무게와 관계없이 신고 · 250g 이하는 증명 필요 없음', { a: 'm', size: 13.5, c: C.sub });
       return F.svg(480, 266, s);
     } },
 
@@ -617,7 +617,7 @@ var FIGS = (function () {
     draw: function () {
       var s = box(180, 16, 120, 38, { fill: C.grayL, label: '공역', size: 17 });
       var K = [['관제공역', 'A · B · C · D · E', '관제를 한다', C.blue, C.blueL], ['비관제공역', 'F · G', '정보만 준다', C.green, C.greenL],
-               ['통제공역', '비행금지\n비행제한', '반드시 승인', C.red, C.redL], ['주의공역', '훈련·군작전\n위험·경계', '승인 필요할 수도', C.orange, C.orangeL]];
+               ['통제공역', '비행금지\n비행제한', '금지구역은 승인', C.red, C.redL], ['주의공역', '훈련·군작전\n위험·경계', '승인 필요할 수도', C.orange, C.orangeL]];
       K.forEach(function (k, i) {
         var x = 12 + i * 117;
         s += F.route([[240, 54], [240, 72], [x + 55, 72], [x + 55, 90]], { c: C.grayM, w: 1.4, head: 8 });

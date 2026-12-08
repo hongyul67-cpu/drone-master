@@ -25,7 +25,7 @@
   .btn:active{transform:translateY(1px)}
 
   header.top{display:flex;align-items:center;gap:12px;padding:14px 16px;margin-bottom:14px;
-    background:linear-gradient(120deg,#241a45,#3b2a6b);border:1px solid var(--line);
+    background:linear-gradient(120deg,#f1ebff,#e8f0ff);border:1px solid var(--line);   /* 12-08 검수: 어두운 보라 머리띠에 진한 제목이 안 보여 밝게 */
     border-radius:18px;box-shadow:var(--shadow)}
   .logo{font-size:34px}
   header.top .t1{font-size:13px;color:var(--brand2);font-weight:800;letter-spacing:.5px}
@@ -43,36 +43,36 @@
   .kinds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
   .kind{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;text-align:center;transition:.15s}
   .kind:hover{border-color:var(--brand)}
-  .kind.on{background:linear-gradient(135deg,#7c3aed,#4f46e5);border-color:transparent}
+  .kind.on{background:#efe9ff;border-color:var(--brand);box-shadow:0 4px 0 #7c5ce0}
   .kind .ki{font-size:28px}
   .kind .kn{font-size:14px;font-weight:900;margin-top:4px}
   .kind .kd{font-size:11.5px;color:var(--sub);margin-top:2px}
-  .kind.on .kd{color:#261e4e}
+  .kind.on .kd{color:#5b3fc4}
 
   /* 학생 정보 */
   .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:10px}
   .field label{display:block;font-size:11.5px;font-weight:800;color:var(--sub);margin-bottom:4px}
-  .field input{width:100%;background:#0d1a33;border:1px solid var(--line);border-radius:10px;
+  .field input{width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;
     color:var(--ink);padding:10px;font-size:14px;font-family:inherit}
   .field input:focus{outline:none;border-color:var(--brand)}
 
   /* 게임 기록 */
   .rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-top:10px;text-align:center}
-  .rec div{background:#0d1a33;border:1px solid var(--line);border-radius:12px;padding:11px 5px}
+  .rec div{background:#f3f5fa;border:1px solid var(--line);border-radius:12px;padding:11px 5px}
   .rec b{display:block;font-size:20px;color:var(--brand2)}
   .rec span{font-size:11px;color:var(--sub)}
   .norec{background:#edf1f8;border:1px dashed var(--line);border-radius:12px;padding:14px;font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
 
   /* 자기평가 */
   .rub{display:grid;gap:9px;margin-top:10px}
-  .rubrow{background:#0d1a33;border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+  .rubrow{background:#f3f5fa;border:1px solid var(--line);border-radius:12px;padding:11px 12px}
   .rubrow.filled{border-color:var(--brand)}
   .rubrow .rq{font-size:13.5px;font-weight:700;margin-bottom:8px}
   .rubrow .rc{display:flex;flex-wrap:wrap;gap:6px}
   .rubrow .rc .btn{background:var(--panel2);border:1px solid var(--line);color:var(--ink);padding:7px 12px;font-size:12.5px}
   .rubrow .rc .btn:hover{border-color:var(--brand)}
   .rubrow .rc .btn.pick{background:linear-gradient(135deg,#7c3aed,#4f46e5);border-color:transparent;color:#fff}
-  .rubtotal{margin-top:12px;background:#0d1a33;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;font-size:14px;font-weight:900}
+  .rubtotal{margin-top:12px;background:#f3f5fa;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;font-size:14px;font-weight:900}
   .rubtotal b{color:var(--brand2);font-size:22px}
 
   /* 서술형 */
@@ -87,11 +87,11 @@
 
   /* 사진 */
   .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:10px}
-  .photo{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0d1a33}
+  .photo{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#f3f5fa}
   .photo img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}
   .photo .del{position:absolute;top:5px;right:5px;background:rgba(0,0,0,.7);color:#fff;border-radius:50%;
     width:24px;height:24px;font-size:13px;display:grid;place-items:center}
-  .photo .cap{width:100%;background:#0b1428;border:0;border-top:1px solid var(--line);color:var(--ink);
+  .photo .cap{width:100%;background:#fff;border:0;border-top:1px solid var(--line);color:var(--ink);
     padding:7px;font-size:12px;font-family:inherit}
   .photo .cap:focus{outline:none}
   .addphoto{border:1px dashed var(--line);border-radius:12px;display:grid;place-items:center;

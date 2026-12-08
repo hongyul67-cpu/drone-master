@@ -8,35 +8,53 @@
 <title>임무 수행 장치 만들기 · 에어 드롭 &amp; 2축 짐벌</title>
 <link rel="stylesheet" href="lesson.css">
 <style>
-  header.top{background:linear-gradient(120deg,#3a1d0e,#6b3410)}
-  header.top .t1{color:#fdba74}
-  .step.on{background:linear-gradient(135deg,#f97316,#ea580c)}
-  .sectitle .pill{background:#4a2410;color:#fdba74}
-  .bar i{background:linear-gradient(90deg,#f97316,#fb923c)}
-  .bigbtn{background:linear-gradient(135deg,#f97316,#ea580c)}
-  .opt.sel,.seqslot.filled .no{background:linear-gradient(135deg,#f97316,#ea580c)}
-  .row.sel{border-color:#f97316;background:#3a1d0e}
-  .lc:hover,.opt:hover,.row:hover,.bin:hover{border-color:#f97316}
+  header.top{background:linear-gradient(120deg,#f8f0ec,#f4e9e2)}
+  header.top .t1{color:#d56e03}
+  .step.on{background:linear-gradient(135deg,#ea6406,#ea580c)}
+  .sectitle .pill{background:#f6ede8;color:#d56e03}
+  .bar i{background:linear-gradient(90deg,#ea6406,#e16805)}
+  .bigbtn{background:linear-gradient(135deg,#ea6406,#ea580c)}
+  .opt.sel,.seqslot.filled .no{background:linear-gradient(135deg,#ea6406,#ea580c)}
+  .row.sel{border-color:#ea6406;background:#f8f0ec}
+  .lc:hover,.opt:hover,.row:hover,.bin:hover{border-color:#ea6406}
   /* 에어 드롭 동작 데모 */
   .drop{position:relative;height:220px;border:1px solid var(--line);border-radius:16px;margin-top:12px;overflow:hidden;
-    background:linear-gradient(180deg,#0b1220 0%,#123055 60%,#1c4f37 100%)}
+    background:linear-gradient(180deg,#f6f7fb 0%,#e6edf6 60%,#e5f5ee 100%)}
   .drop .dr{position:absolute;left:50%;top:16px;transform:translateX(-50%);font-size:34px}
-  .drop .hook{position:absolute;left:50%;top:52px;transform:translateX(-50%);width:3px;height:26px;background:#94a3b8;
+  .drop .hook{position:absolute;left:50%;top:52px;transform:translateX(-50%);width:3px;height:26px;background:#54657e;
     transition:height .3s}
   .drop .box{position:absolute;left:50%;top:76px;transform:translateX(-50%);font-size:26px;
     transition:top 1.1s cubic-bezier(.5,0,.9,.6),opacity .4s}
   .drop.open .box{top:172px}
-  .drop .ground{position:absolute;left:0;right:0;bottom:0;height:26px;background:#14532d;opacity:.8}
-  .drop .lbl{position:absolute;left:10px;top:8px;font-size:11.5px;font-weight:800;color:#fdba74}
+  .drop .ground{position:absolute;left:0;right:0;bottom:0;height:26px;background:#e6f6ec;opacity:.8}
+  .drop .lbl{position:absolute;left:10px;top:8px;font-size:11.5px;font-weight:800;color:#d56e03}
   .servo{margin-top:12px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
   .servo .dial{width:96px;height:96px;border-radius:50%;border:3px solid var(--line);position:relative;
-    background:#0d1a33;flex:none}
-  .servo .dial .arm{position:absolute;left:50%;bottom:50%;width:5px;height:40px;background:#f97316;
+    background:#edf1f8;flex:none}
+  .servo .dial .arm{position:absolute;left:50%;bottom:50%;width:5px;height:40px;background:#ea6406;
     transform-origin:bottom center;border-radius:3px;transition:transform .5s cubic-bezier(.34,1.4,.64,1)}
   .servo .dial .hubc{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;
-    background:#fdba74;border-radius:50%}
+    background:#d56e03;border-radius:50%}
   .servo .info{font-size:13px;color:var(--sub)}
   .servo .info b{color:var(--gold);font-size:18px}
+
+  /* ── 귀여운 키트 (lighten.py 2026-12-08) — 통통한 단추·둥근 카드 ── */
+  .panel,.card{border-width:2px;border-radius:24px;box-shadow:0 4px 0 #e8ebf2}
+  .tab{border-width:2px;border-radius:16px;font-weight:800;box-shadow:0 3px 0 #e8ebf2;transition:transform .07s,box-shadow .07s}
+  .tab:active{transform:translateY(3px);box-shadow:none}
+  .tab[aria-pressed="true"],.tab.on,.tab.active{box-shadow:0 3px 0 #3361e0}
+  .tab.arcade{background:#ffb020;color:#fff;border-color:#ffb020;box-shadow:0 3px 0 #e0900a}
+  .tab.arcade:hover{color:#fff;filter:brightness(1.05)}
+  .btn{border-radius:16px;font-weight:900;transition:transform .07s,box-shadow .07s}
+  .btn:not(.ghost):not(:disabled){box-shadow:0 4px 0 #3361e0}
+  .btn.ghost{border-width:2px;box-shadow:0 4px 0 #e8ebf2}
+  .btn.sec:not(:disabled){box-shadow:0 4px 0 #dfe3ec}
+  .btn.green:not(:disabled){box-shadow:0 4px 0 #11803a}
+  .btn.red:not(:disabled){box-shadow:0 4px 0 #b8304a}
+  .btn:active:not(:disabled){transform:translateY(4px);box-shadow:none}
+  .choice{border-radius:16px;box-shadow:0 3px 0 #e8ebf2}
+  .choice.correct{box-shadow:0 3px 0 #58cc6a}
+  .choice.wrong{box-shadow:0 3px 0 #ff8a9a}
 </style>
 </head>
 <body>

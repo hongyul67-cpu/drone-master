@@ -43,8 +43,8 @@ var CSS = `
 @keyframes dzpuff{0%{opacity:.5;transform:scale(.4)}100%{opacity:0;transform:scale(2.6)}}
 
 .dz .cap{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-size:12px;font-weight:800;
-  color:#9db0d6;transition:.3s}
-.dz.done .cap{color:#34d399}
+  color:#5f667a;transition:.3s}
+.dz.done .cap{color:#229d70}
 
 /* 어지러움을 느끼는 학생 배려 — 회전·흔들림을 끄고 상태만 색으로 보여 준다 */
 @media (prefers-reduced-motion: reduce){

@@ -13,9 +13,9 @@
      조종 영역 최대 폭을 제한해 드론과 조종 버튼이 한 화면에 들어오도록 한다 */
   .simwrap{display:grid;grid-template-columns:1fr 84px;gap:12px;margin:12px auto 0;max-width:440px}
   .arena{position:relative;aspect-ratio:1;border:1px solid var(--line);border-radius:16px;overflow:hidden;
-    background:linear-gradient(0deg,rgba(56,189,248,.07) 1px,transparent 1px) 0 0/100% 12.5%,
-               linear-gradient(90deg,rgba(56,189,248,.07) 1px,transparent 1px) 0 0/12.5% 100%,
-               radial-gradient(circle at 50% 50%,#132a52,#0b1428)}
+    background:linear-gradient(0deg,rgba(8,151,215,.07) 1px,transparent 1px) 0 0/100% 12.5%,
+               linear-gradient(90deg,rgba(8,151,215,.07) 1px,transparent 1px) 0 0/12.5% 100%,
+               radial-gradient(circle at 50% 50%,#e6ecf6,#f0f3f9)}
   .arena .pad{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;
     border:2px dashed var(--gold);border-radius:50%;opacity:.5}
   .dsprite{position:absolute;width:74px;height:74px;margin:-37px 0 0 -37px;
@@ -27,32 +27,50 @@
     margin:-37px 0 0 -37px;overflow:visible}
   .dsprite svg{width:100%;height:100%;display:block}
   .dsprite .cap,.dsprite .shadow{display:none}
-  .altbar{position:relative;background:#0d1a33;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-  .altfill{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,#0ea5e9,#22d3ee);
+  .altbar{position:relative;background:#edf1f8;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .altfill{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,#0d97d6,#0e9bb1);
     height:0;transition:height .5s ease}
   .altnum{position:absolute;left:0;right:0;top:8px;text-align:center;font-size:12px;font-weight:900;z-index:2}
   .ctrls{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}
-  .ctrl{background:#0d1a33;border:1px solid var(--line);border-radius:13px;padding:11px;text-align:left;
+  .ctrl{background:#edf1f8;border:1px solid var(--line);border-radius:13px;padding:11px;text-align:left;
     color:var(--ink);font-size:13px;font-weight:800;cursor:pointer;font-family:inherit}
   .ctrl:hover{border-color:var(--brand)}
   .ctrl .cw{display:block;font-size:11px;color:var(--muted);font-weight:600;margin-top:2px}
   .ctrl.shake{animation:shk .4s}
-  .mission{background:#3a2f10;border:1px solid #7c5b12;border-radius:13px;padding:12px 14px;
-    font-size:14px;font-weight:800;color:#fde68a;margin-top:12px}
-  .mission .mn{font-size:11.5px;color:#d6b45c;font-weight:700;display:block;margin-bottom:2px}
+  .mission{background:#f8f4ec;border:1px solid #eee6d3;border-radius:13px;padding:12px 14px;
+    font-size:14px;font-weight:800;color:#ae8c03;margin-top:12px}
+  .mission .mn{font-size:11.5px;color:#ab872b;font-weight:700;display:block;margin-bottom:2px}
   /* 힘 4개 도해 */
   .forces{position:relative;width:100%;max-width:330px;aspect-ratio:1;margin:14px auto;
-    background:radial-gradient(circle at 50% 50%,#16305c,#0d1a33);border:1px solid var(--line);border-radius:18px}
+    background:radial-gradient(circle at 50% 50%,#e4eaf5,#edf1f8);border:1px solid var(--line);border-radius:18px}
   .forces .fc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:38px}
   .fslot{position:absolute;width:82px;height:40px;margin:-20px 0 0 -41px;border:2px dashed var(--line);
     border-radius:11px;display:grid;place-items:center;font-size:12px;font-weight:900;color:var(--muted);cursor:pointer}
   .fslot:hover{border-color:var(--brand)}
-  .fslot.ok{border-style:solid;border-color:var(--good);background:#12402f;color:#a7f3d0}
+  .fslot.ok{border-style:solid;border-color:var(--good);background:#eaf7f2;color:#16a362}
   .fslot.shake{animation:shk .4s}
   .f-up{left:50%;top:14%} .f-dn{left:50%;top:86%} .f-fw{left:80%;top:50%} .f-bk{left:20%;top:50%}
   .farrow{position:absolute;color:var(--brand);font-size:20px}
   .a-up{left:50%;top:27%;transform:translateX(-50%)} .a-dn{left:50%;top:71%;transform:translateX(-50%)}
   .a-fw{left:67%;top:50%;transform:translateY(-50%)} .a-bk{left:29%;top:50%;transform:translateY(-50%)}
+
+  /* ── 귀여운 키트 (lighten.py 2026-12-08) — 통통한 단추·둥근 카드 ── */
+  .panel,.card{border-width:2px;border-radius:24px;box-shadow:0 4px 0 #e8ebf2}
+  .tab{border-width:2px;border-radius:16px;font-weight:800;box-shadow:0 3px 0 #e8ebf2;transition:transform .07s,box-shadow .07s}
+  .tab:active{transform:translateY(3px);box-shadow:none}
+  .tab[aria-pressed="true"],.tab.on,.tab.active{box-shadow:0 3px 0 #3361e0}
+  .tab.arcade{background:#ffb020;color:#fff;border-color:#ffb020;box-shadow:0 3px 0 #e0900a}
+  .tab.arcade:hover{color:#fff;filter:brightness(1.05)}
+  .btn{border-radius:16px;font-weight:900;transition:transform .07s,box-shadow .07s}
+  .btn:not(.ghost):not(:disabled){box-shadow:0 4px 0 #3361e0}
+  .btn.ghost{border-width:2px;box-shadow:0 4px 0 #e8ebf2}
+  .btn.sec:not(:disabled){box-shadow:0 4px 0 #dfe3ec}
+  .btn.green:not(:disabled){box-shadow:0 4px 0 #11803a}
+  .btn.red:not(:disabled){box-shadow:0 4px 0 #b8304a}
+  .btn:active:not(:disabled){transform:translateY(4px);box-shadow:none}
+  .choice{border-radius:16px;box-shadow:0 3px 0 #e8ebf2}
+  .choice.correct{box-shadow:0 3px 0 #58cc6a}
+  .choice.wrong{box-shadow:0 3px 0 #ff8a9a}
 </style>
 </head>
 <body>

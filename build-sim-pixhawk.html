@@ -8,16 +8,16 @@
 <title>드론 만들기 게임 · 픽스호크 상용FC 드론 제작</title>
 <style>
   :root{
-    --bg:#0b1220; --panel:#111a2e; --panel2:#16213c; --line:#243456;
-    --ink:#eaf1ff; --sub:#9db0d6; --muted:#6f83ac;
-    --brand:#38bdf8; --brand2:#22d3ee; --good:#34d399; --bad:#fb7185;
-    --gold:#fbbf24; --violet:#a78bfa;
+    --bg:#f6f7fb; --panel:#ffffff; --panel2:#f3f5fa; --line:#e8ebf2;
+    --ink:#2b2f3a; --sub:#5f667a; --muted:#5f667a;
+    --brand:#0897d7; --brand2:#0e9bb1; --good:#229d70; --bad:#fa536b;
+    --gold:#b68403; --violet:#9877f9;
     --shadow:0 14px 40px rgba(0,0,0,.45);
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{
-    background:radial-gradient(1200px 600px at 50% -10%, #14264a 0%, var(--bg) 55%) fixed;
+    background:radial-gradient(1200px 600px at 50% -10%, #e8edf6 0%, var(--bg) 55%) fixed;
     color:var(--ink); font-family:"Malgun Gothic",system-ui,"Segoe UI",Roboto,sans-serif;
     -webkit-tap-highlight-color:transparent; line-height:1.55;
   }
@@ -28,10 +28,10 @@
 
   header.top{
     display:flex;align-items:center;gap:12px;padding:14px 16px;margin-bottom:14px;
-    background:linear-gradient(120deg,#0e1b38,#122a52);border:1px solid var(--line);
+    background:linear-gradient(120deg,#ecf0f8,#e7ecf6);border:1px solid var(--line);
     border-radius:18px;box-shadow:var(--shadow)
   }
-  .logo{font-size:34px;filter:drop-shadow(0 4px 8px rgba(56,189,248,.4))}
+  .logo{font-size:34px;filter:drop-shadow(0 4px 8px rgba(8,151,215,.4))}
   header.top .t1{font-size:13px;color:var(--brand);font-weight:800;letter-spacing:.5px}
   header.top .t2{font-size:20px;font-weight:900}
   header.top .t3{font-size:12px;color:var(--sub);margin-top:2px}
@@ -43,8 +43,8 @@
   }
   .step .ico{font-size:19px;display:block}
   .step .lb{font-size:10.5px;font-weight:800;color:var(--sub);margin-top:2px;line-height:1.2}
-  .step.on{background:linear-gradient(135deg,#0ea5e9,#2563eb);border-color:transparent}
-  .step.on .lb{color:#fff}
+  .step.on{background:linear-gradient(135deg,#0d97d6,#2563eb);border-color:transparent}
+  .step.on .lb{color:#2b2f3a}
   .step.done::after{content:"✓";position:absolute;top:3px;right:5px;color:var(--good);font-weight:900;font-size:12px}
   .step.locked{opacity:.45}
 
@@ -55,8 +55,8 @@
   .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
   .lead{font-size:14px;color:var(--sub);margin:4px 0 0}
   .sectitle{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:900;margin-bottom:4px;flex-wrap:wrap}
-  .sectitle .pill{font-size:11px;background:#0b3a52;color:var(--brand2);padding:3px 9px;border-radius:999px;font-weight:800}
-  .hint{background:#0d1a33;border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--sub);margin-top:12px}
+  .sectitle .pill{font-size:11px;background:#e8f1f6;color:var(--brand2);padding:3px 9px;border-radius:999px;font-weight:800}
+  .hint{background:#edf1f8;border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--sub);margin-top:12px}
   .hint b{color:var(--gold)}
   /* 답이 그대로 적힌 힌트는 접어 둔다 — 화면에 펼쳐져 있으면 문제를 풀 필요가 없다 */
   details.hint>summary{cursor:pointer;color:var(--gold);font-weight:700;list-style:none}
@@ -70,9 +70,9 @@
   .part:hover{border-color:var(--brand)}
   .part .pico{font-size:30px}
   .part .pname{font-size:13px;font-weight:900;margin-top:4px}
-  .part.seen{border-color:var(--good);background:#132a2c}
+  .part.seen{border-color:var(--good);background:#eef7f8}
   .part.seen::after{content:" ✓";color:var(--good);font-weight:900}
-  .detail{margin-top:12px;background:#0d1a33;border:1px solid var(--line);border-radius:14px;padding:14px;min-height:96px}
+  .detail{margin-top:12px;background:#edf1f8;border:1px solid var(--line);border-radius:14px;padding:14px;min-height:96px}
   .detail h4{margin:0 0 6px;font-size:16px;color:var(--brand2)}
   .detail ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;color:var(--sub)}
   .detail li{margin-bottom:4px}
@@ -81,41 +81,41 @@
   .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .opt{background:var(--panel2);border:1px solid var(--line);color:var(--ink);padding:9px 13px;border-radius:11px;font-size:13px;font-weight:700}
   .opt:hover{border-color:var(--brand)}
-  .opt.sel{background:linear-gradient(135deg,#0ea5e9,#2563eb);border-color:transparent;color:#fff}
-  .opt.ok{background:#12402f;border-color:var(--good);color:#a7f3d0}
-  .opt.no{background:#43121f;border-color:var(--bad);color:#fecdd3}
+  .opt.sel{background:linear-gradient(135deg,#0d97d6,#2563eb);border-color:transparent;color:#fff}
+  .opt.ok{background:#eaf7f2;border-color:var(--good);color:#16a362}
+  .opt.no{background:#f7e9ed;border-color:var(--bad);color:#532026}
   .opt.used{opacity:.35;pointer-events:none}
 
   /* 순서 게임 */
   .seq{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-  .seqslot{display:flex;align-items:center;gap:10px;background:#0d1a33;border:1px solid var(--line);border-radius:11px;padding:9px 12px;font-size:13.5px;min-height:44px}
+  .seqslot{display:flex;align-items:center;gap:10px;background:#edf1f8;border:1px solid var(--line);border-radius:11px;padding:9px 12px;font-size:13.5px;min-height:44px}
   .seqslot .no{width:24px;height:24px;flex:none;border-radius:50%;background:var(--panel2);display:grid;place-items:center;font-size:12px;font-weight:900;color:var(--sub)}
-  .seqslot.filled .no{background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff}
+  .seqslot.filled .no{background:linear-gradient(135deg,#0d97d6,#2563eb);color:#fff}
   .seqslot.bad{border-color:var(--bad)}
 
   /* 쿼드 도해 */
   .quad{position:relative;width:100%;max-width:320px;aspect-ratio:1;margin:14px auto;background:
-     radial-gradient(circle at 50% 50%, #16305c 0%, #0d1a33 70%);border:1px solid var(--line);border-radius:20px}
-  .quad .body{position:absolute;left:50%;top:50%;width:22%;height:22%;transform:translate(-50%,-50%);background:#1e3a68;border:1px solid var(--brand);border-radius:8px;display:grid;place-items:center;font-size:11px;font-weight:900;color:var(--brand2)}
+     radial-gradient(circle at 50% 50%, #e4eaf5 0%, #edf1f8 70%);border:1px solid var(--line);border-radius:20px}
+  .quad .body{position:absolute;left:50%;top:50%;width:22%;height:22%;transform:translate(-50%,-50%);background:#dbe4f1;border:1px solid var(--brand);border-radius:8px;display:grid;place-items:center;font-size:11px;font-weight:900;color:var(--brand2)}
   .quad .arm{position:absolute;left:50%;top:50%;width:34%;height:6px;background:#2b436f;transform-origin:0 50%;border-radius:3px}
   .slot{position:absolute;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;
         background:var(--panel2);border:2px dashed var(--line);display:grid;place-items:center;
         font-size:11px;font-weight:900;color:var(--muted);cursor:pointer;text-align:center;line-height:1.15}
   .slot:hover{border-color:var(--brand)}
-  .slot.filled{border-style:solid;border-color:var(--brand);background:#16305c;color:var(--ink)}
-  .slot.ok{border-style:solid;border-color:var(--good);background:#12402f;color:#a7f3d0}
-  .slot.ok .lab{color:#6ee7b7}
-  .slot.no{border-style:solid;border-color:var(--bad);background:#43121f;color:#fecdd3}
+  .slot.filled{border-style:solid;border-color:var(--brand);background:#e4eaf5;color:var(--ink)}
+  .slot.ok{border-style:solid;border-color:var(--good);background:#eaf7f2;color:#16a362}
+  .slot.ok .lab{color:#1ba16c}
+  .slot.no{border-style:solid;border-color:var(--bad);background:#f7e9ed;color:#532026}
   .slot .lab{font-size:10px;color:var(--muted);display:block;font-weight:700}
   .p-fl{left:22%;top:22%} .p-fr{left:78%;top:22%} .p-rl{left:22%;top:78%} .p-rr{left:78%;top:78%}
   .frontmark{position:absolute;left:50%;top:6px;transform:translateX(-50%);font-size:11px;color:var(--gold);font-weight:900}
 
   /* 결선 */
   .wires{display:grid;gap:8px;margin-top:10px}
-  .wire{display:flex;align-items:center;gap:10px;background:#0d1a33;border:1px solid var(--line);border-radius:11px;padding:10px 12px;cursor:pointer;font-size:13px}
+  .wire{display:flex;align-items:center;gap:10px;background:#edf1f8;border:1px solid var(--line);border-radius:11px;padding:10px 12px;cursor:pointer;font-size:13px}
   .wire:hover{border-color:var(--brand)}
-  .wire.sel{border-color:var(--brand);background:#16305c}
-  .wire.ok{border-color:var(--good);background:#12402f}
+  .wire.sel{border-color:var(--brand);background:#e4eaf5}
+  .wire.ok{border-color:var(--good);background:#eaf7f2}
   .wire .wico{font-size:18px}
   .wire .wname{font-weight:800;flex:1}
   .wire .wtarget{font-size:12px;color:var(--good);font-weight:800}
@@ -128,24 +128,24 @@
 
   /* 매칭(조종기 채널) */
   .rows{display:grid;gap:8px;margin-top:10px}
-  .row{display:flex;align-items:center;gap:10px;background:#0d1a33;border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:13px}
+  .row{display:flex;align-items:center;gap:10px;background:#edf1f8;border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:13px}
   .row .rk{font-weight:900;color:var(--brand2);min-width:52px}
   .row .rv{flex:1;color:var(--muted)}
-  .row.sel{border-color:var(--brand);background:#16305c}
-  .row.ok{border-color:var(--good);background:#12402f}
-  .row.ok .rv{color:#a7f3d0;font-weight:800}
+  .row.sel{border-color:var(--brand);background:#e4eaf5}
+  .row.ok{border-color:var(--good);background:#eaf7f2}
+  .row.ok .rv{color:#16a362;font-weight:800}
 
   /* 비행 시뮬 */
   /* 데스크톱에서 정사각 arena가 너무 커져 드론이 화면 밖으로 나가던 문제:
      조종 영역 최대 폭 제한으로 드론+조종 스틱이 한 화면에 들어오게 한다 */
   .simgrid{display:grid;grid-template-columns:1fr 92px;gap:12px;margin:12px auto 0;max-width:460px}
   .arena{position:relative;aspect-ratio:1;background:
-      linear-gradient(0deg,rgba(56,189,248,.07) 1px,transparent 1px) 0 0/100% 12.5%,
-      linear-gradient(90deg,rgba(56,189,248,.07) 1px,transparent 1px) 0 0/12.5% 100%,
-      radial-gradient(circle at 50% 50%,#132a52,#0b1428);
+      linear-gradient(0deg,rgba(8,151,215,.07) 1px,transparent 1px) 0 0/100% 12.5%,
+      linear-gradient(90deg,rgba(8,151,215,.07) 1px,transparent 1px) 0 0/12.5% 100%,
+      radial-gradient(circle at 50% 50%,#e6ecf6,#f0f3f9);
       border:1px solid var(--line);border-radius:16px;overflow:hidden}
   .drone{position:absolute;width:58px;height:58px;margin:-29px 0 0 -29px;transition:left .12s linear,top .12s linear,transform .12s linear;
-      filter:drop-shadow(0 0 8px rgba(56,189,248,.6))}
+      filter:drop-shadow(0 0 8px rgba(8,151,215,.6))}
   /* DroneAnim이 .drone 자신에 .dz(width:100%)를 붙여 비행 드론이 arena만큼 늘어나던 문제 수정 */
   .drone.dz{width:58px;height:58px;max-width:none;aspect-ratio:auto;margin:-29px 0 0 -29px;overflow:visible}
   .drone svg{width:100%;height:100%;display:block}
@@ -154,29 +154,29 @@
   #foDrone .dz .cap{display:none}
   .pad{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border:2px dashed var(--gold);border-radius:50%;opacity:.6}
   .goal{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:2px solid var(--violet);border-radius:50%;display:grid;place-items:center;font-size:16px;color:var(--violet);font-weight:900}
-  .altbar{position:relative;background:#0d1a33;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-  .altfill{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,#0ea5e9,#22d3ee);transition:height .12s linear}
+  .altbar{position:relative;background:#edf1f8;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .altfill{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,#0d97d6,#0e9bb1);transition:height .12s linear}
   .altnum{position:absolute;left:0;right:0;top:8px;text-align:center;font-size:12px;font-weight:900;color:var(--ink);z-index:2}
   .sticks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-  .stick{background:#0d1a33;border:1px solid var(--line);border-radius:14px;padding:10px}
+  .stick{background:#edf1f8;border:1px solid var(--line);border-radius:14px;padding:10px}
   .stick .sname{font-size:11.5px;font-weight:900;color:var(--brand2);text-align:center;margin-bottom:6px}
   .dpad{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
   .dpad .btn{background:var(--panel2);border:1px solid var(--line);color:var(--ink);padding:11px 0;font-size:14px}
   .dpad .btn:hover{border-color:var(--brand)}
   .dpad .sp{visibility:hidden}
   .telem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;font-size:12px;text-align:center}
-  .telem div{background:#0d1a33;border:1px solid var(--line);border-radius:10px;padding:8px 4px}
+  .telem div{background:#edf1f8;border:1px solid var(--line);border-radius:10px;padding:8px 4px}
   .telem b{display:block;font-size:15px;color:var(--brand2);margin-top:2px}
   .missions{margin-top:12px;display:grid;gap:6px}
-  .mrow{display:flex;gap:8px;align-items:center;background:#0d1a33;border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:13px}
-  .mrow.done{border-color:var(--good);background:#12402f;color:#a7f3d0}
-  .mrow.cur{border-color:var(--gold);background:#3a2f10}
+  .mrow{display:flex;gap:8px;align-items:center;background:#edf1f8;border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:13px}
+  .mrow.done{border-color:var(--good);background:#eaf7f2;color:#16a362}
+  .mrow.cur{border-color:var(--gold);background:#f8f4ec}
 
   /* 진행바 · 버튼 */
-  .bar{height:9px;background:#0d1a33;border-radius:99px;overflow:hidden;margin-top:12px;border:1px solid var(--line)}
-  .bar i{display:block;height:100%;background:linear-gradient(90deg,#0ea5e9,#22d3ee);width:0;transition:.3s}
+  .bar{height:9px;background:#edf1f8;border-radius:99px;overflow:hidden;margin-top:12px;border:1px solid var(--line)}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#0d97d6,#0e9bb1);width:0;transition:.3s}
   .nav{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
-  .bigbtn{flex:1;min-width:150px;background:linear-gradient(135deg,#0ea5e9,#2563eb);color:#fff;padding:14px;font-size:15px}
+  .bigbtn{flex:1;min-width:150px;background:linear-gradient(135deg,#0d97d6,#2563eb);color:#fff;padding:14px;font-size:15px}
   .bigbtn:disabled{opacity:.4;cursor:not-allowed}
   .bigbtn.ghost{background:var(--panel2);border:1px solid var(--line);color:var(--sub);flex:0 0 auto;min-width:100px}
   .msg{margin-top:10px;font-size:13.5px;font-weight:800;min-height:20px}
@@ -184,14 +184,14 @@
 
   /* 결과 */
   .score{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px;text-align:center}
-  .score div{background:#0d1a33;border:1px solid var(--line);border-radius:14px;padding:14px 6px}
+  .score div{background:#edf1f8;border:1px solid var(--line);border-radius:14px;padding:14px 6px}
   .score b{display:block;font-size:26px;color:var(--brand2)}
   .score span{font-size:12px;color:var(--sub)}
   table.log{width:100%;border-collapse:collapse;margin-top:12px;font-size:13px}
   table.log th,table.log td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
   table.log th{color:var(--sub);font-size:12px}
   .badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:900}
-  .badge.g{background:#12402f;color:#a7f3d0} .badge.b{background:#43121f;color:#fecdd3}
+  .badge.g{background:#eaf7f2;color:#16a362} .badge.b{background:#f7e9ed;color:#532026}
 
   /* 조립 현황 카드 */
   .previewcard{padding:14px 16px 10px}
@@ -211,6 +211,24 @@
   .flyover #foDrone{position:absolute;left:50%;top:52%;width:min(70vw,330px);transform:translate(-50%,-50%);z-index:3}
   .flyover .foclose{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);z-index:4;
     background:rgba(255,255,255,.92);color:#0b1220;padding:13px 26px;font-size:15px}
+
+  /* ── 귀여운 키트 (lighten.py 2026-12-08) — 통통한 단추·둥근 카드 ── */
+  .panel,.card{border-width:2px;border-radius:24px;box-shadow:0 4px 0 #e8ebf2}
+  .tab{border-width:2px;border-radius:16px;font-weight:800;box-shadow:0 3px 0 #e8ebf2;transition:transform .07s,box-shadow .07s}
+  .tab:active{transform:translateY(3px);box-shadow:none}
+  .tab[aria-pressed="true"],.tab.on,.tab.active{box-shadow:0 3px 0 #3361e0}
+  .tab.arcade{background:#ffb020;color:#fff;border-color:#ffb020;box-shadow:0 3px 0 #e0900a}
+  .tab.arcade:hover{color:#fff;filter:brightness(1.05)}
+  .btn{border-radius:16px;font-weight:900;transition:transform .07s,box-shadow .07s}
+  .btn:not(.ghost):not(:disabled){box-shadow:0 4px 0 #3361e0}
+  .btn.ghost{border-width:2px;box-shadow:0 4px 0 #e8ebf2}
+  .btn.sec:not(:disabled){box-shadow:0 4px 0 #dfe3ec}
+  .btn.green:not(:disabled){box-shadow:0 4px 0 #11803a}
+  .btn.red:not(:disabled){box-shadow:0 4px 0 #b8304a}
+  .btn:active:not(:disabled){transform:translateY(4px);box-shadow:none}
+  .choice{border-radius:16px;box-shadow:0 3px 0 #e8ebf2}
+  .choice.correct{box-shadow:0 3px 0 #58cc6a}
+  .choice.wrong{box-shadow:0 3px 0 #ff8a9a}
 </style>
 </head>
 <body>
@@ -1011,7 +1029,7 @@ function mark(k){
       icon: stars===3?"🏆":(stars===2?"🎉":"👍"),
       title:(STAGE_LABEL[k]||"단계")+" 완료!",
       sub:(miss===0?"한 번도 틀리지 않았다. 실제 실습에서도 이렇게!":"끝까지 해냈다. 틀렸던 부분을 한 번 더 보자.")+
-          "<br><span style='color:#22d3ee;font-weight:800'>실수 "+miss+"회 · 최고 콤보 x"+FX.best()+"</span>",
+          "<br><span style='color:#0e9bb1;font-weight:800'>실수 "+miss+"회 · 최고 콤보 x"+FX.best()+"</span>",
       stars:stars,
       btn: next ? "다음 단계 →" : "계속하기 →",
       onClose: function(){ if(next) go(next); }

@@ -85,7 +85,7 @@
       const p = document.createElement('p'); p.textContent = d.p;
       const body = document.createElement('div'); body.innerHTML = d.html;
       /* 좁은 화면에서는 그림을 줄이지 않고 옆으로 밀어 본다 */
-      body.querySelectorAll('figure').forEach(f => { f.style.overflowX = 'auto'; const g = f.querySelector('svg'); if (g) g.style.minWidth = Math.round(g.viewBox.baseVal.width * 3.5) + 'px'; });
+      body.querySelectorAll('figure').forEach(f => { f.style.overflowX = 'auto'; const g = f.querySelector('svg'); if (g) g.style.minWidth = Math.round(g.viewBox.baseVal.width) + 'px'; });
       demo.append(h, p, body);
     }
     for (const k in groups) groups[k].classList.toggle('now', +k === w);

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12주 유인물 · 범위와 남는 기울기로 동작 설명하기 · 드론 제작</title>
+<link rel="stylesheet" href="https://hongyul67-cpu.github.io/links/handout.css">
+<style>.hd .hd-page>.hd-foot{margin-top:auto}.hd .hd-two{align-items:start;gap:0 4mm}.hd .hd-two>div{min-width:0}.hd .hd-q{margin-bottom:1.2mm}.hd .hd-q h2{line-height:1.4}.hd .hd-ex td,.hd .hd-ex th{background:#fff}.hd td.l{text-align:left}.hd .hd-ex ol{line-height:1.42}.hd .hd-ref{margin-bottom:1.2mm;padding:1.2mm 2.5mm}.hd .hd-ref p{margin:.3mm 0;line-height:1.42}.hd .hd-q p{margin:.3mm 0;line-height:1.45}.hd .hd-q h2{margin-bottom:.4mm}.hd .hd-two p{margin:.3mm 0}.hd .hd-ex{padding:1mm 3mm}.hd .hd-ex ol{margin-top:.2mm}.hd .hd-link{padding:1mm 3mm;margin-bottom:1.5mm;line-height:1.42}.hd .hd-head{margin-bottom:1.5mm;padding-bottom:1.2mm}.hd figure{margin:.4mm 0}.hd .hd-lines i{height:8.2mm}.hd .hd-kind{margin-left:1mm;padding:0 .9mm}</style></head>
+<body class="hd">
+<nav class="hd-bar" aria-label="유인물 이동"><a href="../gimbal-motion.html?w=12#slides">12주 수업 슬라이드</a><a href="https://hongyul67-cpu.github.io/links-master/semester/drones.html#w12">17주 작업표</a><a href="../gimbal-motion.html?w=12#practice">시범·연습</a><a href="m3-plus.html">보충지</a><a href="../gimbal-motion.html#assignment">파일 과제</a><a href="../index.html">과목 홈</a><button type="button" onclick="print()">A4 인쇄</button></nav>
+<article class="hd-page">
+<header class="hd-head"><p class="hd-course">드론 제작 · 12주(23~24차시) · 유인물 · 모듈 3 「카메라 짐벌의 기구와 동작 설명하기」</p>
+<h1>범위와 남는 기울기로 동작 설명하기</h1><p class="hd-who">반<span></span>번호<span></span>이름<span class="name"></span></p></header>
+<p class="hd-link"><b>오늘 볼 것</b> 슬라이드 5~6장 「도는 범위에는 끝이 있다」·「설명은 축·방향·범위·까닭 순서로」 · 수업 화면 「본체 기울여 보기」 앞뒤<br><b>지난주에서 받는 것</b> 11주 메모 — 축이 +20°까지만 돌아 4°가 남았습니다. 오늘은 방향마다 다른 범위로 남는 기울기를 예상합니다.</p>
+<section class="hd-ref" aria-label="받는 자료"><p class="hd-cap">받는 자료 · G-1을 손으로 돌려 잰 앞뒤 범위(가상 자료) · 본체가 앞으로 숙이면 렌즈는 위로, 뒤로 젖히면 아래로 돌아야 수평</p>
+<figure style="max-width:172mm;margin:.6mm auto"><svg viewBox="0 0 700 172" role="img" aria-label="옆에서 본 G-1의 앞뒤 범위. 렌즈는 수평에서 위로 20도에서 본체 판에 닿고, 아래로 35도에서 전선이 팽팽해진다." font-family="Malgun Gothic,맑은 고딕,sans-serif" font-size="15" fill="#111"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#222"/></marker></defs><rect x="40" y="12" width="260" height="12" rx="2" fill="#ccc" stroke="#222" stroke-width="1.8"/><text x="170" y="44" text-anchor="middle" font-size="15">본체 판</text><circle cx="170" cy="90" r="6" fill="#111" stroke="#222" stroke-width="1"/><path d="M170 90L330 90" fill="none" stroke="#222" stroke-width="1.4" stroke-dasharray="6 4"/><text x="338" y="95" text-anchor="start" font-size="15">수평(렌즈 앞)</text><path d="M170 90L287.5 47.2" fill="none" stroke="#222" stroke-width="1.6" stroke-dasharray="6 4"/><text x="295.5" y="52.2" text-anchor="start" font-size="15">위로 20° · 판에 닿음</text><path d="M170 90L272.4 161.7" fill="none" stroke="#222" stroke-width="1.6" stroke-dasharray="6 4"/><text x="280.4" y="166.7" text-anchor="start" font-size="15">아래로 35° · 전선 팽팽</text><text x="10" y="165" text-anchor="start" font-size="15">● 핀(피치 축 ㉡)</text></svg></figure></section>
+<section class="hd-q"><h2><span class="hd-n">1</span>빈칸을 채우세요. 필요한 각도가 범위 안이면 카메라는 (　　　　)을 지키고, 범위를 넘으면 (　　　　　　) 만큼 기울기가 남습니다. <em class="hd-kind">빈칸</em></h2>
+</section>
+<section class="hd-q"><h2><span class="hd-n">2</span>설명 카드 가~라를 좋은 설명 순서로 쓰세요.　가 까닭(부품이 닿음·전선이 팽팽) · 나 몇 도까지(범위) · 다 어느 축 · 라 어느 방향 <em class="hd-kind">짝짓기</em></h2>
+<p>(　　) → (　　) → (　　) → (　　)</p></section>
+<section class="hd-q"><h2><span class="hd-n">3</span>받는 자료에서 렌즈를 위로 돌릴 때 막는 까닭에 ○, 아래로 돌릴 때 막는 까닭에 △ 하세요.　부품이 판에 닿음(　) · 전선이 팽팽해짐(　) <em class="hd-kind">표시</em></h2>
+</section>
+<section class="hd-q hd-ex"><h2><span class="hd-n">4</span>예제 — 왼쪽 10°, 오른쪽 35°까지 도는 모형에서 본체가 오른쪽 18° <em class="hd-kind">풀이를 다 보여 줌</em></h2>
+<table><colgroup><col style="width:15%"><col style="width:17%"><col style="width:13%"><col style="width:22%"><col style="width:33%"></colgroup><thead><tr><th class="c">필요한 축</th><th class="c">돌 수 있는 범위</th><th class="c">비교</th><th class="c">남는 기울기</th><th class="c">설명</th></tr></thead><tbody><tr><td class="c">왼쪽 18°</td><td class="c">왼쪽 10°</td><td class="c">18 &gt; 10</td><td class="c">18 − 10 = 8° (오른쪽)</td><td class="l">롤 축이 왼쪽 10°에서 부품이 닿아 멈춘다</td></tr></tbody></table><p>→ 「흔들림을 잡는다」로 끝내지 않고 축·방향·범위·까닭을 숫자로 씁니다.</p></section>
+<div class="hd-two" style="grid-template-columns:1fr 1fr"><div><section class="hd-q"><h2><span class="hd-n">5</span>본체가 앞으로 25° 숙였습니다. <em class="hd-kind">따라 풀기</em></h2>
+<p>렌즈를 (위 / 아래)로 (　　)° 돌려야 함</p><p>범위 (　　)° → 남는 기울기 (　　)°</p></section>
+</div><div><section class="hd-q"><h2><span class="hd-n">6</span>본체가 뒤로 30° 젖혔습니다. <em class="hd-kind">따라 풀기</em></h2>
+<p>렌즈를 (위 / 아래)로 (　　)° 돌려야 함</p><p>범위 (　　)° → 남는 기울기 (　　)°</p></section>
+</div></div><section class="hd-q"><h2><span class="hd-n">7</span>G-1의 앞뒤 동작을 축·방향·범위·까닭 순서로 설명하고, 위쪽 범위를 늘리기 위해 바꿀 치수 하나를 쓰세요(10주 표를 다시 보세요). <em class="hd-kind">혼자 풀기</em></h2>
+<div class="hd-lines"><i></i><i></i><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">8</span>맞으면 ○, 틀리면 × 하세요. <em class="hd-kind">확인</em></h2>
+<p>(　　) 범위가 위아래로 같다고 생각하고 한쪽만 재면 된다.　　(　　) 범위를 늘리려고 힘을 주어 더 돌리면 전선이나 부품이 상할 수 있다.</p></section>
+
+<footer class="hd-foot"><p><b>파일 과제</b> 5~7번 방법으로 수업 학습지 G-2의 자료 3을 써서 파일 과제 「12주 · 모형 설계와 동작 설명」을 씁니다. <b>모듈 3 마감</b> — 9~12주 종이로 네 칸을 채워 「모형 설계와 동작 설명」을 제출합니다.</p><p><b>다음 주(13주)</b> 13주부터 선생님의 제작 시험 시연을 관찰하고 보고합니다. 관찰 역할표를 받습니다.</p></footer>
+</article>
+</body></html>

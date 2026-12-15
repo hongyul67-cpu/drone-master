@@ -34,50 +34,43 @@
 
 var st = document.createElement('style');
 st.textContent =
-  '#bp .bp-fig{background:#0e1524;border-color:#2b3a52}' +
+  /* 흰 바탕(12-15) — 그림은 처음부터 크게 보인다. figs.js 를 못 불러올 때의 옛 어두운 그림은 제 안에 바탕을 깐다(svg()). */
+  '#bp .bp-fig,#bp-sheet .bp-fig{background:#fff;border-color:#e8ebf2}' +
   '#bp .bp-fig .lfig{flex:1 1 100%;width:100%;min-width:0;display:flex;gap:2vw;' +
   '  align-items:center;justify-content:center;flex-wrap:wrap}' +
   '#bp .bp-fig .lfig>div{flex:1 1 0;min-width:0;text-align:center}' +
 
   /* ── 그림 높이 ───────────────────────────────────────────────
-     공용 뷰어(board-pro.js)가 그림칸을 이미 못 박아 두었다.
-       보통  .bp-fig svg{max-height:38vh}
-       compact  .bp-fig{max-height:20vh}  svg{max-height:18vh}
-       tight    .bp-fig{max-height:15vh}  svg{max-height:14vh}
-       폰(≤640) compact  .bp-fig{max-height:11vh}  svg{max-height:10vh}
-     그런데 ① 칸에는 위아래 여백이 있고 ② 이 도구는 그림 아래에 캡션(.lcap)을
-     한 줄 붙인다. 뷰어는 자기 캡션(.bp-cap)만 compact 에서 감추므로,
-     svg 를 뷰어 값대로 두면 여백+캡션만큼 칸을 넘겨 **칸 안에 스크롤**이 생긴다.
-     그래서 ㉠ 캡션을 compact·tight 에서 함께 감추고
-            ㉡ svg 상한을 칸 높이에서 여백을 뺀 값으로 다시 잡는다.
-     뷰어의 compact 규칙은 선택자가 더 세다(#bp-in.compact .bp-fig svg).
-     같은 무게로는 나중에 붙는 뷰어 쪽이 이기므로 **#bp 를 앞에 덧붙여** 이긴다. */
-  '#bp .bp-fig svg{width:100%;height:auto;max-height:calc(30vh - 26px)}' +
-  '#bp #bp-in.compact .bp-fig .lcap,#bp #bp-in.tight .bp-fig .lcap{display:none}' +
-  /* 사진 설명은 예외다 — 「교재 109쪽」·「① 상승」처럼 요점이 가리키는 것이 적혀 있다.
-     감추는 대신 글자를 줄이고, 사진 상한에서 그만큼을 뺀다. */
-  '#bp .bp-fig img{max-height:calc(30vh - 26px)}' +
-  '#bp #bp-in.compact .bp-fig .pcap,#bp #bp-in.tight .bp-fig .pcap{display:block;font-size:10.5px;margin-top:1px}' +
-  '#bp #bp-in.compact .bp-fig img{max-height:calc(20vh - 30px)}' +
-  '#bp #bp-in.tight .bp-fig img{max-height:calc(15vh - 30px)}' +
-  '#bp #bp-in.compact .bp-fig svg{max-height:calc(20vh - 26px)}' +
-  '#bp #bp-in.tight .bp-fig svg{max-height:calc(15vh - 26px)}' +
-
-  /* drone-anim 은 폭으로 높이가 정해진다(가로세로 11:10).
-     그래서 폭을 *높이* 상한에서 거꾸로 계산해 못 박는다. */
-  '#bp .bp-fig .dz{max-width:min(300px, calc((30vh - 26px) * 1.1))}' +
-  '#bp #bp-in.compact .bp-fig .dz{max-width:min(210px, calc((20vh - 26px) * 1.1))}' +
-  '#bp #bp-in.tight .bp-fig .dz{max-width:calc((15vh - 26px) * 1.1)}' +
+     공용 뷰어(board-pro.js)의 그림 상한 — 보통 38vh · compact 32vh · tight 24vh · tighter 16vh.
+     이 도구는 그림 아래에 설명(.lcap)을 한 줄 붙이므로 그만큼만 뺀다.
+     뷰어의 compact 규칙이 나중에 붙어 같은 무게면 이기므로 **#bp 를 앞에 덧붙여** 이긴다. */
+  '#bp .bp-fig svg,#bp .bp-fig img{max-height:calc(37vh - 40px)}' +
+  '#bp .bp-fig svg{width:100%;height:auto}' +
+  '#bp #bp-in.compact .bp-fig svg,#bp #bp-in.compact .bp-fig img{max-height:calc(33vh - 48px)}' +
+  '#bp #bp-in.tight .bp-fig svg,#bp #bp-in.tight .bp-fig img{max-height:calc(25vh - 42px)}' +
+  '#bp #bp-in.tighter .bp-fig svg,#bp #bp-in.tighter .bp-fig img{max-height:calc(17vh - 34px)}' +
+  '#bp #bp-in.compact .bp-fig .lcap,#bp #bp-in.tight .bp-fig .lcap{font-size:12px;margin-top:1px}' +
+  /* 조종 여덟 가지(학습지 그림 8장) — 네 장씩 두 줄이 그림칸 안에 다 들어오게 줄마다 절반 높이만 쓴다 */
+  '#bp .bp-fig .lfig.g8 img{max-height:calc(17.5vh - 38px)}' +
+  '#bp #bp-in.compact .bp-fig .lfig.g8 img{max-height:calc(16vh - 38px)}' +
+  '#bp #bp-in.tight .bp-fig .lfig.g8 img{max-height:calc(12.5vh - 32px)}' +
+  '#bp #bp-in.tighter .bp-fig .lfig.g8 img{max-height:calc(8.5vh - 24px)}' +
+  '#bp .bp-fig .lfig.g8 .lcap{font-size:clamp(10.5px,.95vw,15px);margin-top:0}' +
+  '#bp-zin .bp-fig .lfig svg,#bp-zin .bp-fig .lfig img{max-height:none!important}' +
+  /* 요점이 다섯 줄 이상인 장 — 그림을 조금 줄여 글자가 작아지지 않게 한다(index.html 의 fig 가 p5 를 붙인다) */
+  '#bp #bp-in:not(.compact) .bp-fig .lfig.p5:not(.g8) svg,#bp #bp-in:not(.compact) .bp-fig .lfig.p5:not(.g8) img{max-height:calc(30vh - 42px)}' +
+  '#bp #bp-in:not(.compact) .bp-fig .lfig.p5 .dz{max-width:calc((30vh - 42px) * 1.1)}' +
+  '#bp .bp-fig .dz{max-width:calc((37vh - 40px) * 1.1)}' +
+  '#bp #bp-in.compact .bp-fig .dz{max-width:calc((33vh - 48px) * 1.1)}' +
+  '#bp #bp-in.tight .bp-fig .dz{max-width:calc((25vh - 42px) * 1.1)}' +
 
   '@media(max-width:640px){' +
-  '  #bp .bp-fig svg{max-height:calc(19vh - 22px)}' +
-  '  #bp #bp-in.compact .bp-fig svg{max-height:calc(11vh - 22px)}' +
-  '  #bp .bp-fig .dz{max-width:calc((19vh - 22px) * 1.1)}' +
-  '  #bp #bp-in.compact .bp-fig .dz{max-width:calc((11vh - 22px) * 1.1)}' +
+  '  #bp .bp-fig svg,#bp .bp-fig img{max-height:calc(26vh - 30px)}' +
+  '  #bp #bp-in.compact .bp-fig svg,#bp #bp-in.compact .bp-fig img{max-height:calc(21vh - 34px)}' +
   '  #bp .bp-fig .lfig{gap:6px}}' +
 
   '#bp .bp-fig .dz .cap{display:none}' +
-  '#bp .bp-fig .lcap{color:#93a2ba;font-weight:800;margin-top:3px;' +
+  '#bp .bp-fig .lcap{color:#3d4a63;font-weight:700;margin-top:3px;' +
   '  font-size:clamp(11px,1vw,17px)}';
 document.head.appendChild(st);
 
@@ -88,7 +81,7 @@ function svg(w, h, body) {
   return '<svg viewBox="0 0 ' + w + ' ' + h + '" xmlns="http://www.w3.org/2000/svg" ' +
          'font-family="sans-serif">' +
          '<defs><marker id="dkar" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">' +
-         '<path d="M0,0 L8,3 L0,6 z" fill="' + C.ink + '"/></marker></defs>' + body + '</svg>';
+         '<path d="M0,0 L8,3 L0,6 z" fill="' + C.ink + '"/></marker></defs><rect width="' + w + '" height="' + h + '" rx="10" fill="#0e1524"/>' + body + '</svg>';
 }
 function tx(x, y, s, o) {
   o = o || {};
@@ -138,9 +131,9 @@ function grid8() {
            ['fly-forward.png','③ 전진 — 앞 저속'],    ['fly-back.png','④ 후진 — 앞 고속'],
            ['fly-right.png','⑤ 우측 — 왼쪽 고속'],    ['fly-left.png','⑥ 좌측 — 오른쪽 고속'],
            ['fly-yaw1.png','⑦ 제자리 회전(요)'],      ['fly-yaw2.png','⑧ 반대로 회전(요)']];
-  return '<div class="lfig" style="gap:.6vw">' + G.map(function (g) {
+  return '<div class="lfig g8" style="gap:2px .6vw">' + G.map(function (g) {
     return '<div style="flex:1 1 22%;min-width:15%">' + pic(g[0]) +
-           '<div class="lcap pcap" style="font-size:.72em">' + g[1] + '</div></div>';
+           '<div class="lcap pcap">' + g[1] + '</div></div>';
   }).join('') + '</div>';
 }
 
@@ -405,17 +398,17 @@ var FIG = {
 /* ── 배우기와 같은 그림(figs.js) ─────────────────────────────
    그림25(2026-09-30): 위 어두운 그림 10개와 같은 주제를 figs.js 에 흰 종이 규격으로 다시 그렸다.
    슬라이드도 그 그림을 쓴다 — 배우기와 **같은 그림**. figs.js 를 못 불러오면 위 옛 그림으로 돌아간다.
-   슬라이드에는 퀴즈가 있어 정답이 되는 이름표(ans)를 가린다(labels:false → ?).
-   캡션도 퀴즈 답이 드러나지 않게 따로 적었다. */
+   설명할 때 그림의 이름표가 처음부터 다 보여야 한다(12-15). 퀴즈는 단원 끝 「형성평가」 묶음에서 따로 연다. */
 function shared(key, cap, show) {
   var G = window.FIG;
   if (!G || !G.has || !G.has(key)) return '';
-  return one(G.svgOf(key, show ? {} : { labels:false }), cap);
+  return one(G.svgOf(key, {}), cap);
 }
 var SAME = {
   forces:   ['forces4',     '드론에 걸리는 네 가지 힘'],
   hover:    ['liftStates',  '상승 · 호버링 · 하강 — 화살표 길이를 비교'],
   sticks:   ['sticks',      '조종기 두 스틱 — 이름과 자리'],
+  rules:    ['rules6',      '조종자 준수사항 여섯 가지'],
   torque:   ['torque',      '프로펠러가 도는 방향'],
   weight:   ['weightScale', '무게 경계 — 250g · 2kg · 7kg · 25kg'],
   lipo:     ['lipoScale',   '셀 하나의 전압 — 숫자를 그대로 외운다'],
@@ -434,6 +427,14 @@ FIG.fTilt     = function () { return shared('tiltHybrid', '로터를 기울이�
 FIG.fMast     = function () { return shared('magMast',    'GPS·나침반은 마스트 위에'); };
 FIG.fLaw      = function () { return shared('ultralight', '초경량비행장치의 종류'); };
 FIG.fYield    = function () { return shared('yield',      '항공기를 만났을 때'); };
+FIG.dFrame    = (function (old) { return function () { return shared('droneWord', '드론이라는 말 — 처음과 지금') || old(); }; })(FIG.dFrame);
+FIG.dFull     = (function (old) { return function () { return shared('parts5', '다섯 부품이 붙은 자리') || old(); }; })(FIG.dFull);
+FIG.dSensor   = (function (old) { return function () { return shared('sensors5', '센서가 재는 것과 알아내는 것') || old(); }; })(FIG.dSensor);
+FIG.fStart    = function () { return shared('throttleStart', '시동을 걸 때 왼쪽 스틱(스로틀)의 자리'); };
+FIG.fCam      = function () { return shared('cameraDuty', '찍히는 범위 안에 누가 들어오는지 먼저 본다'); };
+FIG.fPenalty  = function () { return shared('penaltyBars', '과태료 견주기 · 음주 비행은 징역이나 벌금'); };
+FIG.fWing     = function () { var h = shared('fixRot', '고정익과 회전익'); return h ? withPic(h, 'multicopter-types.png', '멀티콥터 — 로터 3·4·6·8개') : FIG.pMulti(); };
+FIG.fHist     = function () { var h = shared('history', '역사에 남은 기체 넷'); return h ? withPic(h, 'droneshow.jpg', '지금은 라이트쇼(군집 비행)에도 쓴다') : FIG.pShow(); };
 FIG.fWeight   = function () { return FIG.weight(); };
 FIG.forcesAll = function () { return shared('forces4', '네 가지 힘 — 양력 · 중력 · 추력 · 항력', true) || FIG.forces(); };
 
@@ -461,7 +462,7 @@ var LESSON = [
   anso:['UAV','UAS','RPAS','IoT'], ansa:1,
   anse:'<b>UAS</b>다. UAV 는 비행체만, RPAS 는 원격 조종이라는 점을 강조한 말이다.' },
 
-{ u:'1. 드론 개요', t:'고정익과 회전익 — 무엇을 얻고 무엇을 잃나', fig:'pMulti',
+{ u:'1. 드론 개요', t:'고정익과 회전익 — 무엇을 얻고 무엇을 잃나', fig:'fWing',
   pts:['<b>고정익</b> — 날개가 고정되어 있고 앞으로 나아가며 양력을 얻는다.',
        '멀리·오래·빠르게 날지만 <b>제자리에 멈출 수 없고</b> 활주로나 발사 장치가 필요하다.',
        '<b>회전익</b> — 프로펠러(로터)를 돌려 양력을 얻는다. 프로펠러가 4개면 <b>쿼드콥터</b>.',
@@ -482,7 +483,7 @@ var LESSON = [
   anso:['하이브리드','고정익','틸트로터','쿼드콥터'], ansa:2,
   anse:'<b>틸트로터</b>다. 하이브리드는 로터를 기울이지 않고 <b>따로</b> 단다.' },
 
-{ u:'1. 드론 개요', t:'역사에 남은 기체 넷', fig:'pShow',
+{ u:'1. 드론 개요', t:'역사에 남은 기체 넷', fig:'fHist',
   pts:['<b>파이어비(Firebee)</b> — 드론의 효시. 1950년대 표적용을 제트 추진 <b>정찰용</b>으로 개발, <b>베트남전</b>에서 정찰에 썼다.',
        '<b>록히드 D-21</b> — <b>마하 3 이상</b> 초음속 정찰 드론. 1960년 <b>U-2 격추</b> 사건이 계기가 되어 1962년 개발.',
        '<b>RQ-4 글로벌 호크</b> — 14.6t · 570km/h · <b>32시간 이상</b> 체공 · 최고 1만 8,000m.',
@@ -523,7 +524,7 @@ var LESSON = [
   anso:['스로틀','엘리베이터','에일러론','러더'], ansa:3,
   anse:'<b>러더</b>다. 요(Yaw) — 수직축을 중심으로 기수를 돌린다.' },
 
-{ u:'2. 비행 원리와 조종', t:'시동을 걸 때 스로틀은 맨 아래로',
+{ u:'2. 비행 원리와 조종', t:'시동을 걸 때 스로틀은 맨 아래로', fig:'fStart',
   pts:['시동을 걸 때는 스로틀을 반드시 <b>맨 아래</b>로 내린다.',
        '올라가 있는 채로 시동을 걸면 프로펠러가 <b>갑자기 세게</b> 돌아 위험하다.',
        '엘리베이터를 앞으로 기울이면 전진, 뒤로 기울이면 후진한다.',
@@ -650,7 +651,7 @@ var LESSON = [
   anso:['그대로 진행한다','진로를 양보한다','고도를 더 올린다','신호를 보낸다'], ansa:1,
   anse:'<b>진로를 양보</b>한다. 사람이 탄 비행체가 언제나 우선이다.' },
 
-{ u:'4. 항공안전법', t:'카메라를 달면 따라오는 책임',
+{ u:'4. 항공안전법', t:'카메라를 달면 따라오는 책임', fig:'fCam',
   pts:['드론으로 <b>개인정보·개인위치정보</b>를 수집·전송할 때 타인의 자유를 침해해서는 안 된다.',
        '카메라를 달았다면 남의 집·사생활을 촬영하지 않도록 특히 조심한다.',
        '촬영이 목적이 아니어도 <b>{{녹화}}</b>가 켜져 있으면 같은 책임이 따른다.',
@@ -692,7 +693,7 @@ var LESSON = [
   anso:['초도검사','정기검사','수시검사','재검사'], ansa:2,
   anse:'<b>수시검사</b>다. 불합격을 정비한 뒤 다시 받는 것이 재검사.' },
 
-{ u:'5. 배터리와 검사', t:'승인과 처벌 — 숫자로 외운다',
+{ u:'5. 배터리와 검사', t:'승인과 처벌 — 숫자로 외운다', fig:'fPenalty',
   pts:['관제권·비행금지구역, 고도 <b>150m 이상</b>, <b>25kg 초과</b> 기체는 <b>비행 승인</b> 대상이다.',
        '신청은 <b>드론 원스톱 민원서비스</b>에서 한다.',
        '<b>음주 비행</b> — 3년 이하 징역 또는 3천만원 이하 벌금. 기준은 혈중알코올농도 <b>{{0.02%}}</b> 이상.',

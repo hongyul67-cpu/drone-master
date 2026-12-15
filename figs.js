@@ -228,7 +228,7 @@ var FIGS = (function () {
     cap: '상승 · 호버링 · 하강 — 양력과 중력 화살표의 길이를 비교한다',
     draw: function () {
       var s = '';
-      [[82, '상승', 70, 34, '양력 > 중력', 0], [240, '호버링', 50, 50, '양력 = 중력', 1], [398, '하강', 32, 68, '양력 < 중력', 0]].forEach(function (p, i) {
+      [[82, '상승', 70, 34, '양력 > 중력', 0], [240, '호버링', 50, 50, '양력 = 중력', 1], [398, '하강', 30, 54, '양력 < 중력', 0]].forEach(function (p, i) {
         if (i) s += divider(p[0] - 79, 20, 250);
         s += t(p[0], 28, p[1], { a: 'm', b: 1, size: 17 });
         s += droneSide(p[0], 136, 96, { pw: 20 });
@@ -1017,6 +1017,111 @@ var FIGS = (function () {
       s += t(390, 212, 'CH3 에', { a: 'm', size: 13.5, c: C.sub });
       s += t(40, 240, '조종기 5채널 이상 — 스로틀·롤·피치·요 + AUX(비행 모드)', { size: 13.5, c: C.sub });
       return F.svg(480, 258, s);
+    } },
+
+  /* ─────────── 수업 슬라이드에만 쓰는 그림 (2026-12-15) ───────────
+     cards 가 비어 있어 배우기 「그림으로 먼저 보기」에는 나오지 않는다. 내용은 deck.js 의 그 장 요점 그대로다. */
+  droneWord: { cards: [],
+    cap: '드론이라는 말 — 대공포 사격 훈련의 표적 무인기에서 시작해, 조종사가 타지 않고 원격 조종하는 비행체 전체로',
+    draw: function () {
+      var s = t(125, 26, '처음 — 사격 훈련 표적', { a: 'm', b: 1, size: 16, c: C.orange }) + t(365, 26, '지금 — 원격 조종 비행체', { a: 'm', b: 1, size: 16, c: C.blue }) + divider(246, 14, 250);
+      s += line(96, 78, 190, 78, { w: 9, c: C.grayM }) + line(96, 78, 190, 78, { w: 5, c: C.orange });
+      s += F.poly([[132, 78], [112, 56], [124, 56], [154, 78]], { close: 1, fill: C.orangeL, c: C.orange, w: 1.6 });
+      s += F.poly([[186, 78], [194, 62], [200, 62], [198, 78]], { close: 1, fill: C.orangeL, c: C.orange, w: 1.6 });
+      s += t(150, 100, '표적 무인기(드론)', { a: 'm', size: 14, b: 1 });
+      s += box(34, 204, 70, 18, { fill: C.grayM, c: C.ink, r: 4 }) + line(66, 204, 96, 154, { w: 7 }) + arrow(102, 144, 128, 112, { c: C.red, w: 2, dash: '5 4', head: 10 });
+      s += t(70, 238, '군함의 대공포', { a: 'm', size: 14 });
+      s += droneSide(372, 84, 110, { pw: 24 });
+      s += person(312, 206, 1.05) + box(298, 196, 28, 14, { fill: C.blueL, c: C.blue, r: 3, w: 1.4 });
+      s += arrow(328, 186, 356, 126, { c: C.blue, w: 2, dash: '5 4', head: 10 }) + t(358, 160, '원격 조종 신호', { size: 14, c: C.blue, b: 1 });
+      s += t(312, 238, '조종자는 땅에 있다', { a: 'm', size: 14 }) + t(372, 48, '사람이 타지 않는다', { a: 'm', size: 14, c: C.sub });
+      return F.svg(480, 260, s);
+    } },
+
+  throttleStart: { cards: [],
+    cap: '시동을 걸 때 스로틀(왼쪽 스틱 위아래)의 자리 — 맨 아래가 안전한 시작 자리',
+    draw: function () {
+      function pad(x, yk, c, head, r1, r2, big) {
+        var cx = x + 70, s = t(x + 110, 28, head, { a: 'm', b: 1, size: 16, c: c });
+        s += box(x + 14, 62, 112, 112, { fill: C.grayL, c: C.ink, r: 14 }) + line(cx, 72, cx, 164, { c: C.grayM, w: 2 }) + line(x + 24, 118, x + 116, 118, { c: C.grayM, w: 2 });
+        s += F.circle(cx, yk, 14, { fill: c, c: C.ink, w: 1.6 }) + t(cx, 50, '왼쪽 스틱', { a: 'm', size: 13.5, c: C.sub });
+        s += F.circle(x + 180, 118, 30, { fill: '#f8fafc', c: C.line, dash: '5 4' }) + F.circle(x + 180, 118, 7, { fill: C.grayM, c: C.ink });
+        s += big ? spin(x + 180, 118, 30, true, c, { w: 4, head: 14 }) : spin(x + 180, 118, 24, true, c, { w: 2, a0: -120, a1: -40, head: 9 });
+        s += t(x + 180, 72, '프로펠러', { a: 'm', size: 13.5, c: C.sub });
+        s += t(x + 110, 200, r1, { a: 'm', b: 1, size: 15, c: c }) + t(x + 110, 222, r2, { a: 'm', size: 14, c: C.sub });
+        return s;
+      }
+      var s = pad(6, 158, C.green, '○ 맨 아래에서 시동', '천천히 돌기 시작한다', '그다음 조금씩 올린다') + divider(240, 14, 236) +
+        pad(250, 92, C.red, '× 올라간 채로 시동', '갑자기 세게 돈다', '손·얼굴이 다칠 수 있다');
+      return F.svg(480, 246, s);
+    } },
+
+  sensors5: { cards: [],
+    cap: '센서 다섯 — 무엇을 재서 무엇을 알아내는가',
+    draw: function () {
+      var s = '', R = [
+        ['기압 센서', '대기압', '고도', C.blue, C.blueL],
+        ['거리 측정 센서', '초음파·레이저의 되돌아옴', '거리', C.green, C.greenL],
+        ['GPS', '위성 신호(삼각측량)', '위치', C.orange, C.orangeL],
+        ['자이로·가속도', '회전과 기울기', '자세', C.purple, C.purpleL],
+        ['지자기 센서', '지구 자기장', '진행 방향', C.red, C.redL]];
+      s += t(92, 24, '센서', { a: 'm', b: 1, size: 14, c: C.sub }) + t(266, 24, '재는 것', { a: 'm', b: 1, size: 14, c: C.sub }) + t(420, 24, '알아내는 것', { a: 'm', b: 1, size: 14, c: C.sub });
+      R.forEach(function (r, i) {
+        var y = 40 + i * 43;
+        s += box(16, y, 152, 34, { fill: r[4], c: r[3], label: r[0], size: 15, lc: r[3], w: 1.8 });
+        s += arrow(170, y + 17, 190, y + 17, { c: r[3], w: 2, head: 9 }) + t(272, y + 18, r[1], { a: 'm', size: 14 });
+        s += arrow(354, y + 17, 374, y + 17, { c: r[3], w: 2, head: 9 }) + box(378, y, 86, 34, { fill: C.paper, c: r[3], label: r[2], size: 15, lc: C.ink, w: 1.8 });
+      });
+      return F.svg(480, 262, s);
+    } },
+
+  rules6: { cards: [],
+    cap: '조종자 준수사항 여섯 — 높이 · 시간 · 눈으로 보이는 범위 · 낙하물 · 음주 · 진로 양보',
+    draw: function () {
+      function cell(i, head, sub, col, art) {
+        var x = 12 + (i % 3) * 154, y = 12 + Math.floor(i / 3) * 130;
+        return box(x, y, 148, 122, { fill: C.paper, c: col, r: 10, w: 1.8 }) + F.g(art, { x: x + 74, y: y + 36 }) +
+          t(x + 74, y + 84, head, { a: 'm', b: 1, size: 15, c: col }) + t(x + 74, y + 105, sub, { a: 'm', size: 13, c: C.sub });
+      }
+      var mini = droneSide(0, 0, 44, { pw: 13, skid: false });
+      function ban(b) { return b + F.circle(0, 0, 27, { c: C.red, w: 3 }) + line(-19, -19, 19, 19, { c: C.red, w: 3 }); }
+      var s = cell(0, '150m 미만', '넘기면 비행 승인', C.blue, line(-58, -22, 58, -22, { c: C.red, w: 2, dash: '6 4' }) + F.g(mini, { y: 4, s: 0.62 }) + line(-58, 26, 58, 26, { w: 2 }) + arrow(44, 24, 44, -20, { c: C.blue, w: 1.6, head: 8 }));
+      s += cell(1, '야간 비행 금지', '특별비행승인 필요', C.purple, F.path('M8,-24 A24,24 0 1 0 22,10 A19,19 0 1 1 8,-24 Z', { c: C.purple, fill: C.yellowL, w: 2 }));
+      s += cell(2, '눈에 보이는 범위', '벗어나려면 특별비행승인', C.green, F.path('M-34,4 Q0,-26 34,4 Q0,32 -34,4 Z', { c: C.green, fill: C.greenL, w: 2 }) + F.circle(0, 3, 9, { fill: C.green, c: C.ink, w: 1.4 }));
+      s += cell(3, '낙하물 투하 금지', '사람 많은 곳 위험 비행도', C.red, ban(F.g(mini, { y: -12, s: 0.55 }) + box(-6, 2, 12, 12, { fill: C.orangeL, c: C.orange, r: 2, w: 1.4 })));
+      s += cell(4, '음주 조종 금지', '마약류·환각물질도 같다', C.red, ban(F.poly([[-12, -16], [12, -16], [9, 16], [-9, 16]], { close: 1, fill: C.yellowL, c: C.ink, w: 1.6 })));
+      s += cell(5, '진로 양보', '드론에 우선권이 없다', C.orange, F.path('M-50,-14 L-6,-14 M-32,-14 L-44,-28 M-32,-14 L-44,0', { w: 4, c: C.blue }) + arrow(-2, -14, 46, -14, { c: C.blue, w: 1.8, dash: '5 4', head: 8 }) + F.g(mini, { x: 18, y: 18, s: 0.55 }));
+      return F.svg(480, 272, s);
+    } },
+
+  cameraDuty: { cards: [],
+    cap: '카메라를 달면 — 찍히는 범위 안에 누가 있는지 먼저 확인한다',
+    draw: function () {
+      var s = line(16, 224, 464, 224, { w: 2.4 });
+      s += F.poly([[238, 74], [96, 222], [404, 222]], { close: 1, fill: C.yellowL, c: C.orange, w: 1.4, dash: '6 4' });
+      s += droneSide(238, 50, 120, { pw: 26, skid: false }) + box(226, 58, 24, 16, { fill: C.ink, c: C.ink, r: 3 }) + F.circle(268, 78, 6, { fill: C.red, c: C.red }) + t(280, 79, '녹화 중', { b: 1, size: 14.5, c: C.red });
+      s += person(150, 208, 0.9) + person(184, 208, 0.9) + t(166, 244, '운동장의 사람들', { a: 'm', size: 14 });
+      s += box(330, 152, 110, 72, { fill: C.grayL, c: C.ink, r: 2 }) + F.poly([[320, 152], [385, 112], [450, 152]], { close: 1, fill: C.grayM, c: C.ink, w: 2 }) + box(352, 170, 30, 26, { fill: C.blueL, c: C.blue, r: 2 });
+      s += t(385, 244, '남의 집 창문', { a: 'm', size: 14 });
+      s += t(16, 30, '찍히는 범위 안에', { size: 14, c: C.sub }) + t(16, 50, '무엇이 들어오나?', { size: 15, b: 1 });
+      s += t(464, 30, '남의 집·사생활은', { a: 'e', size: 14, b: 1, c: C.green }) + t(464, 50, '찍지 않는다', { a: 'e', size: 14, b: 1, c: C.green });
+      return F.svg(480, 262, s);
+    } },
+
+  penaltyBars: { cards: [],
+    cap: '과태료는 막대 길이로 견주고, 음주 비행은 과태료가 아니라 징역·벌금이다 (금액은 법 개정 때 다시 확인)',
+    draw: function () {
+      var s = t(16, 24, '과태료 (이하)', { b: 1, size: 15, c: C.sub }), R = [
+        ['안전성인증 없이 비행', 500, C.red, C.redL], ['조종자 증명 없이 비행', 400, C.orange, C.orangeL],
+        ['준수사항 위반', 300, C.blue, C.blueL], ['승인 없이 비행', 300, C.blue, C.blueL]];
+      R.forEach(function (r, i) {
+        var y = 40 + i * 34;
+        s += t(168, y + 13, r[0], { a: 'e', size: 14 }) + box(176, y, r[1] * 0.42, 26, { fill: r[3], c: r[2], r: 4, w: 1.8 }) + t(176 + r[1] * 0.42 + 8, y + 14, r[1] + '만원', { b: 1, size: 14.5, c: r[2] });
+      });
+      s += box(16, 188, 448, 58, { fill: C.redL, c: C.red, r: 10, w: 2 });
+      s += t(32, 208, '음주 비행', { b: 1, size: 16, c: C.red }) + t(448, 208, '3년 이하 징역 또는 3천만원 이하 벌금', { a: 'e', b: 1, size: 14.5 });
+      s += t(32, 232, '기준 — 혈중알코올농도 0.02% 이상', { size: 14 });
+      return F.svg(480, 260, s);
     } }
 
   };

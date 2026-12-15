@@ -232,6 +232,7 @@
 </style>
 </head>
 <body>
+<div style="padding:9px 14px;color:#733509;background:#fff1cb;text-align:center;font-weight:700">교실 시뮬레이션 전용 · 실제 기체와 배터리를 연결하거나 동작시키지 않습니다. 번호와 배선은 이 모형의 예시입니다.</div>
 <div class="wrap">
 
   <header class="top">
@@ -383,7 +384,7 @@
       <div class="opts" id="calOpts"></div>
       <div class="msg" id="calMsg"></div>
       <div class="hint">💡 USB 유선은 <b>115200bps</b>, 텔레메트리 무선은 <b>57600bps</b>. 텔레메트리 두 개는 <b>같은 NET ID</b>를 줘야 한다.<br>
-      💡 Fail Safe 전압은 <b>3.5V × 셀 수</b> (예: 3.5×3 = 10.5V).</div>
+      💡 가상 모형의 경고 전압 계산 예시는 <b>3.5V × 셀 수</b> (예: 3.5×3 = 10.5V).</div>
       <div class="nav">
         <button class="btn bigbtn ghost" data-go="tx">← 조종기</button>
         <button class="btn bigbtn" data-go="fly" id="toFly">🛫 시험비행 →</button>
@@ -637,9 +638,9 @@ var PARTS=[
  {i:"🧠",n:"픽스호크 FC",d:["드론의 <b>두뇌</b>. 자이로·가속도·기압·지자기 센서로 자세를 계산해 모터 출력을 조절한다.",
    "<b>진동 감쇠 폼 패드</b>로 장착하고, 화살표가 <b>기체 앞</b>을 향하게 한다.",
    "가능한 한 <b>무게중심</b>에 가깝게 놓는다."]},
- {i:"⚡",n:"PM07 전원 모듈",d:["파워 분배 보드(PDB). 배터리 전력을 <b>4개 ESC에 똑같이</b> 나눠 주고 FC에도 전원을 공급한다.",
+ {i:"⚡",n:"PM07 전원 모듈",d:["파워 분배 보드(PDB). 배터리 전력을 <b>4개 ESC에 분배</b>하고 FC에도 전원을 공급한다.",
    "PM07 출력 → 픽스호크 <b>POWER</b> 단자에 6선 케이블로 연결.",
-   "PM07 입력(2~12S) → 리포 배터리."]},
+   "교실의 구형 PM07 12S 모형 예시. 실제 사양은 모델과 버전에 따라 다르다."]},
  {i:"📡",n:"텔레메트리",d:["드론과 노트북(미션 플래너)이 <b>무선으로</b> 데이터를 주고받는 장치. 픽스호크의 <b>TELEM1</b>에 꽂는다.",
    "두 개(기체용·노트북용)를 쓰며 <b>같은 NET ID</b>를 줘야 한다.",
    "통신 속도는 무선 <b>57600bps</b>, USB 유선은 115200bps."]},
@@ -651,7 +652,7 @@ var PARTS=[
    "PWM은 채널마다 선이 따로 필요해 배선이 복잡하고, SBUS는 선 하나로 여러 채널을 보내 빠르고 정확하다."]},
  {i:"🔋",n:"리포 배터리",d:["리튬 폴리머. <b>1셀 = 정격 3.7V</b>(만충 4.2V / 최소 3.0V). 3셀이면 11.1V.",
    "높은 방전율(C-rate)이 필요해 드론용 고방전 배터리를 쓴다.",
-   "Fail Safe 저전압은 <b>3.5V × 셀 수</b>로 잡는다(3셀 → 10.5V)."]},
+   "경고 전압 계산 예시만 3.5V × 3 = 10.5V로 한다. 실제 값은 기종별 사양과 제조사 지침에 따른다."]},
  {i:"🌀",n:"프로펠러",d:["규격 <b>5030</b> = 길이 5인치, 피치 3인치.",
    "길이↑ → 양력↑·반응 느림 / 피치↑ → 속도↑·토크↓.",
    "<b>대각선끼리 같은 방향</b>으로 돌도록 CW·CCW를 짝 맞춰 단다."]}
@@ -728,13 +729,13 @@ function checkFrame(){
 var WIRES=[
  {i:"🔌",n:"ESC 신호선 1~4",t:"I/O PWM OUT 1~4"},
  {i:"⚡",n:"ESC 전원선 (빨강·검정)",t:"PM07 전원 모듈"},
- {i:"🔋",n:"리포 배터리",t:"PM07 입력 (2~12S)"},
+ {i:"🔋",n:"리포 배터리",t:"PM07 입력 (구형 12S 모형)"},
  {i:"🧠",n:"PM07 출력 6선 케이블",t:"POWER",part:"fc"},
  {i:"📡",n:"텔레메트리",t:"TELEM1",part:"tele"},
  {i:"🛰",n:"GPS · 나침반",t:"GPS MODULE",part:"gps"},
  {i:"🎮",n:"S.BUS 수신기",t:"DSM/SBUS RC IN",part:"rx"}
 ];
-var PORTS=["POWER","TELEM1","TELEM2","DSM/SBUS RC IN","PPM RC IN","I2C(센서 모듈)","I/O PWM OUT 1~4","GPS MODULE","PM07 전원 모듈","PM07 입력 (2~12S)"];
+var PORTS=["POWER","TELEM1","TELEM2","DSM/SBUS RC IN","PPM RC IN","I2C(센서 모듈)","I/O PWM OUT 1~4","GPS MODULE","PM07 전원 모듈","PM07 입력 (구형 12S 모형)"];
 var pickWire=null;
 (function(){
   var wb=$("#wires");
@@ -885,10 +886,10 @@ var CAL_SEQ=[
  "나침반 보정 — 6방향으로 뒤집으며 회전",
  "무선 조종 보정 — 스틱·스위치 끝까지 움직이기",
  "비행 모드 설정 — CH5 3단 스위치에 배정",
- "ESC 보정 — 스로틀 최대로 전원 인가 후 최소로",
+ "화면 예시에서 변속기 보정 항목 확인 · 실제 절차는 기종별로 다름",
  "배터리 모니터 설정 — 용량·경고 전압 입력",
  "모터 테스트 — 프롭 제거 후 2%씩 올리며 확인",
- "Fail Safe 설정 — 3.5V × 셀 수"
+ "가상 모형의 경고 전압 계산 — 예시 셀당 3.5V"
 ];
 makeSeq({slots:"#calSlots",opts:"#calOpts",msg:"#calMsg",list:CAL_SEQ,key:"cal",
   done:function(){ DONE.cal=true; $("#toFly").disabled=false; unlock("fly"); mark("cal"); }});

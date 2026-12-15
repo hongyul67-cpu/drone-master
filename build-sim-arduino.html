@@ -203,6 +203,7 @@
 </style>
 </head>
 <body>
+<div style="padding:9px 14px;color:#733509;background:#fff1cb;text-align:center;font-weight:700">교실 시뮬레이션 전용 · 실제 기체와 배터리를 연결하거나 동작시키지 않습니다. 번호와 배선은 이 모형의 예시입니다.</div>
 <div class="wrap">
 
   <header class="top">
@@ -559,12 +560,12 @@ var PARTS=[
    "<b>쇼트</b>가 나지 않도록 주의해서 납땜한다."]},
  {i:"🔌",n:"ESC ×4 (12A)",d:["EMAX Simonk 12A. FC의 신호를 받아 <b>모터 회전 속도</b>를 만든다.",
    "삼선 중 <b>좌우 두 선을 바꾸면</b> 회전 방향이 반대가 된다.",
-   "4개 중 <b>하나만</b> 전원선·그라운드를 FC 보드의 모터 전원단에 연결한다."]},
+   "이 모형은 공급 전원 한 곳을 기준으로 표시한다. 신호 기준 접지와 전원선은 다르다. 실제 배선은 수업 화면을 따라 하지 않는다."]},
  {i:"⚙️",n:"BLDC 모터 ×4",d:["EMAX MT2204 <b>2300KV</b>. KV는 1V당 분당 회전수를 뜻한다.",
    "1·3번은 시계(CW), 2·4번은 반시계(CCW)로 돌아야 토크가 상쇄된다.",
    "회전 방향이 반대면 ESC 삼선 중 두 선을 바꿔 끼운다."]},
  {i:"🎮",n:"수신기 · 조종기",d:["<b>5채널 이상</b> 조종기를 쓴다. 스로틀·롤·피치·요 4채널 + AUX(비행 모드).",
-   "조종기와 수신기는 먼저 <b>바인딩</b>해야 한다. 바인딩 키는 B/VCC에, 배터리는 CH3에 연결.",
+   "조종기와 수신기는 먼저 <b>바인딩</b>해야 한다. 화면에서만 가상 전원 표시를 확인한다.",
    "조종기 전원을 켤 때는 <b>스로틀을 제일 아래</b>로 내려 둔다."]},
  {i:"🔋",n:"3셀 리포 배터리",d:["리튬 폴리머 3셀 = <b>11.1V</b> (1셀 정격 3.7V).",
    "만충 4.2V / 최소 3.0V. 이 아래로 방전하면 배터리가 망가진다.",
@@ -709,7 +710,7 @@ var ESC_NO={FL:"1번 CW",FR:"2번 CCW",RL:"4번 CCW",RR:"3번 CW"};
 var pickEsc=null, escOK=false, asmOK=false;
 (function(){
   var box=$("#escOpts");
-  [["직결","🔗 삼선 그대로 직결 (CW)"],["교차","🔀 좌우 바꿔 교차 결선 (CCW)"]].forEach(function(a){
+  [["직결","🔗 모형의 직결 (CW)"],["교차","🔀 모형의 교차 (CCW)"]].forEach(function(a){
     var b=document.createElement("button");
     b.className="btn opt"; b.dataset.v=a[0]; b.textContent=a[1];
     b.addEventListener("click",function(){
@@ -743,8 +744,8 @@ var pickEsc=null, escOK=false, asmOK=false;
 /* ── 4-2. 조립 점검 ── */
 var ASM=[
  {t:"자이로 센서의 <b>Y 화살표</b>가 동체의 앞 방향을 향하도록 중앙에 부착한다",ok:true},
- {t:"ESC <b>4개 모두</b>의 전원선과 그라운드를 FC 보드 전원단에 연결한다",ok:false},
- {t:"ESC <b>하나만</b> 전원선·그라운드를 FC 보드 모터 인터페이스 전원단에 연결한다",ok:true},
+ {t:"수업용 모형은 ESC <b>4개 모두</b>를 FC 전원 공급원으로 표시한다",ok:false},
+ {t:"수업용 모형에서는 FC 전원 공급원을 <b>한 곳</b>으로 표시한다",ok:true},
  {t:"FC 보드와 수신기는 <b>암-암(F-F) 듀퐁 케이블</b>로 연결한다",ok:true},
  {t:"프로펠러는 <b>대각선끼리 서로 반대</b> 방향으로 돌아야 한다",ok:false},
  {t:"프로펠러는 <b>대각선끼리 같은</b> 방향으로 돌아야 한다",ok:true},
@@ -792,8 +793,8 @@ makeSeq({slots:"#swSlots",opts:"#swOpts",msg:"#swMsg",list:SW_SEQ,key:"sw",
 
 /* ── 6-1. ESC 보정 순서 ── */
 var ESC_SEQ=[
- "모든 프로펠러를 드론에서 제거한다",
- "배터리를 분리하고 드론 전원을 끈다",
+ "수업 모형의 전원이 꺼지고 배터리가 분리됐는지 확인한다",
+ "모든 프로펠러가 제거됐는지 확인한다",
  "조종기를 켜고 스로틀을 최대로 올린다",
  "드론에 전원을 인가한다 (ESC가 비프음으로 시작을 알림)",
  "다른 비프음이 들리면 즉시 스로틀을 최소로 내린다",
@@ -805,9 +806,9 @@ makeSeq({slots:"#escSeqSlots",opts:"#escSeqOpts",msg:"#escSeqMsg",list:ESC_SEQ,k
 
 /* ── 6-2. 비행 모드 ── */
 var MODES=[
- {k:"ACRO (ARM)",a:"자이로 센서만 사용 — 자동으로 수평을 잡아 주지 않아 초보자에게 어렵다"},
+ {k:"ACRO",a:"회전 각속도 제어 · 자동 수평 복귀 없음. ARM은 비행 모드가 아닌 시동 허용 상태"},
  {k:"ANGLE",a:"자이로 + 가속 센서 — 자동으로 수평을 유지해 준다"},
- {k:"HORIZON",a:"천천히 움직이면 ANGLE, 빠르게 움직이면 ACRO처럼 동작한다"}
+ {k:"HORIZON",a:"스틱 중앙 부근은 자동 수평, 크게 기울일수록 각속도 제어 비중이 커진다"}
 ];
 var pickMode=null;
 (function(){

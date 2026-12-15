@@ -225,10 +225,10 @@ var FIGS = (function () {
     } },
 
   liftStates: { cards: ['양력 (Lift)', '중력 (Gravity)', '호버링 (Hovering)'],
-    cap: '상승 · 호버링 · 하강 — 양력과 중력 화살표의 길이를 비교한다',
+    cap: '정지에서 시작한 수직 운동 예시 — 같은 기체의 힘과 가속도 비교',
     draw: function () {
       var s = '';
-      [[82, '상승', 70, 34, '양력 > 중력', 0], [240, '호버링', 50, 50, '양력 = 중력', 1], [398, '하강', 30, 54, '양력 < 중력', 0]].forEach(function (p, i) {
+      [[82, '위로 가속', 70, 50, '양력 > 중력', 0], [240, '호버링', 50, 50, '양력 = 중력', 1], [398, '아래로 가속', 30, 50, '양력 < 중력', 0]].forEach(function (p, i) {
         if (i) s += divider(p[0] - 79, 20, 250);
         s += t(p[0], 28, p[1], { a: 'm', b: 1, size: 17 });
         s += droneSide(p[0], 136, 96, { pw: 20 });
@@ -237,7 +237,7 @@ var FIGS = (function () {
         s += t(p[0], 240, p[4], { a: 'm', b: 1, size: 15, c: i === 1 ? C.green : C.ink, ans: p[5] });
       });
       s += t(38, 62, '양력', { size: 13.5, c: C.blue, b: 1 }) + t(38, 214, '중력', { size: 13.5, c: C.red, b: 1 });
-      s += t(240, 266, '스로틀 대략 절반', { a: 'm', size: 13, c: C.sub });
+      s += t(240, 266, '처음 속도 0 · 수평 합력 0 · 공기 저항 생략', { a: 'm', size: 13, c: C.sub });
       return F.svg(480, 282, s);
     } },
 
@@ -459,7 +459,7 @@ var FIGS = (function () {
 
   /* ─────────── 05 배터리 · 센서 · 검사 ─────────── */
   lipoScale: { cards: ['리포 배터리 전압', '배터리 안전', '리포 배터리'],
-    cap: '리포 배터리 1셀의 전압 — 최소 3.0V · 저전압 경고 3.5V · 정격 3.7V · 보관 3.8V · 만충 4.2V',
+    cap: '일반형 1셀 전압 예시 · 실제 한계와 경고값은 제품 사양 확인',
     draw: function () {
       var v0 = 2.8, v1 = 4.4, x0 = 30, x1 = 450, y = 130;
       function X(v) { return x0 + (v - v0) / (v1 - v0) * (x1 - x0); }
@@ -468,7 +468,7 @@ var FIGS = (function () {
       s += box(X(3.0), y - 16, X(4.2) - X(3.0), 32, { fill: C.greenL, c: C.greenL, r: 0 });
       s += box(X(4.2), y - 16, x1 - X(4.2), 32, { fill: C.redL, c: C.redL, r: 0 }) + F.hatch(X(4.2), y - 16, x1 - X(4.2), 32, { c: C.red, gap: 8 });
       s += box(x0, y - 16, x1 - x0, 32, { fill: 'none', c: C.ink, r: 0, w: 1.4 });
-      var M = [[3.0, '3.0V', '최소', C.red, -1], [3.5, '3.5V', 'Fail Safe', C.orange, 1], [3.7, '3.7V', '정격', C.ink, -1], [3.8, '3.8V', '보관', C.ink, 1], [4.2, '4.2V', '만충', C.green, -1]];
+      var M = [[3.0, '3.0V', '하한 예', C.red, -1], [3.5, '3.5V', '경고 예', C.orange, 1], [3.7, '3.7V', '정격', C.ink, -1], [3.8, '3.8V', '보관', C.ink, 1], [4.2, '4.2V', '만충', C.green, -1]];
       M.forEach(function (m) {
         var x = X(m[0]), up = m[4] < 0;
         s += line(x, y - 24, x, y + 24, { c: m[3], w: 2.6 });
@@ -570,18 +570,18 @@ var FIGS = (function () {
     } },
 
   certFlow: { cards: ['안전성인증검사', '검사의 종류 4가지'],
-    cap: '안전성인증검사 네 가지 — 처음 받을 때, 기간이 끝났을 때, 고쳤을 때, 떨어졌을 때',
+    cap: '안전성인증검사 네 가지 — 처음 받을 때, 기간이 끝났을 때, 대개조 후, 부적합 사항 정비 후',
     draw: function () {
       var s = t(240, 24, '대상: 최대이륙중량 25kg 초과 · 검사기관: 항공안전기술원', { a: 'm', size: 13.5, c: C.sub });
       s += box(20, 96, 110, 48, { fill: C.blueL, c: C.blue, w: 2, label: '초도검사', lc: C.blue, ans: 1 });
       s += t(75, 82, '처음', { a: 'm', size: 13.5, c: C.sub });
-      s += box(186, 92, 108, 56, { fill: C.greenL, c: C.green, r: 6 }) + t(240, 112, '인증서', { a: 'm', b: 1 }) + t(240, 132, '유효 2년', { a: 'm', size: 14, c: C.green, b: 1, ans: 1 });
+      s += box(186, 92, 108, 56, { fill: C.greenL, c: C.green, r: 6 }) + t(240, 112, '인증서', { a: 'm', b: 1 }) + t(240, 132, '만료일 확인', { a: 'm', size: 14, c: C.green, b: 1, ans: 1 });
       s += arrow(132, 120, 182, 120, { c: C.ink, w: 2 }) + t(158, 106, '합격', { a: 'm', size: 13 });
       s += box(350, 96, 110, 48, { fill: C.blueL, c: C.blue, w: 2, label: '정기검사', lc: C.blue, ans: 1 });
       s += arrow(296, 120, 346, 120, { c: C.ink, w: 2 }) + t(322, 82, '기간 만료', { a: 'm', size: 13 });
       s += F.route([[405, 94], [405, 60], [240, 60], [240, 88]], { c: C.sub, w: 1.4, head: 9, dash: '5 4' });
       s += box(186, 200, 108, 48, { fill: C.orangeL, c: C.orange, w: 2, label: '수시검사', lc: C.orange, ans: 1 });
-      s += arrow(240, 150, 240, 196, { c: C.orange, w: 2 }) + t(252, 174, '개조 · 수리', { size: 13.5, b: 1, c: C.orange });
+      s += arrow(240, 150, 240, 196, { c: C.orange, w: 2 }) + t(252, 174, '대개조 후', { size: 13.5, b: 1, c: C.orange });
       s += box(20, 200, 110, 48, { fill: C.redL, c: C.red, w: 2, label: '재검사', lc: C.red, ans: 1 });
       s += arrow(75, 146, 75, 196, { c: C.red, w: 2 }) + t(86, 166, '불합격', { size: 13.5, b: 1, c: C.red }) + t(86, 184, '→ 정비', { size: 13, c: C.sub });
       return F.svg(480, 262, s);
@@ -589,7 +589,7 @@ var FIGS = (function () {
 
   /* ─────────── 06 신고번호 · 공역 ─────────── */
   regno: { cards: ['신고번호의 구조', '둘째 자리 — C / N', '셋째 자리 — 기체 종류'],
-    cap: '신고번호 3-N-M-0001 — 무게 등급 · 사업 여부 · 기체 종류 · 일련번호',
+    cap: '수업용 축약 예 3-N-M-0001 — 무게 등급 · 사업 여부 · 기체 종류 · 일련번호',
     draw: function () {
       var s = '', X = [26, 126, 226, 326], W = [80, 80, 80, 128];
       ['3', 'N', 'M', '0001'].forEach(function (ch, i) {
@@ -736,7 +736,7 @@ var FIGS = (function () {
     cap: 'Servo.h 로 서보를 다룬다 — attach(핀)으로 연결, write(각도)로 돌린다 (핀 번호·각도는 예시)',
     draw: function () {
       var s = '';
-      [['#include <Servo.h>', '라이브러리 — 함수 묶음'], ['servo.attach(9);', '9번 핀에 연결 · 동작 시작'], ['servo.write(90);', '90° 로 돌아라']].forEach(function (c, i) {
+      [['#include <Servo.h>', '라이브러리 — 함수 묶음'], ['servo.attach(9);', '9번 핀에 제어 신호 지정'], ['servo.write(90);', '90° 로 돌아라']].forEach(function (c, i) {
         var y = 24 + i * 70;
         s += box(20, y, 210, 42, { fill: '#0f172a', c: '#0f172a', r: 6 }) + t(34, y + 21, c[0], { size: 15, c: '#e2e8f0', halo: false, b: 1 });
         s += t(34, y + 56, c[1], { size: 13.5, c: C.sub });
@@ -1062,9 +1062,9 @@ var FIGS = (function () {
       var s = '', R = [
         ['기압 센서', '대기압', '고도', C.blue, C.blueL],
         ['거리 측정 센서', '초음파·레이저의 되돌아옴', '거리', C.green, C.greenL],
-        ['GPS', '위성 신호(삼각측량)', '위치', C.orange, C.orangeL],
+        ['GPS', '위성 거리(삼변측량)', '위치', C.orange, C.orangeL],
         ['자이로·가속도', '회전과 기울기', '자세', C.purple, C.purpleL],
-        ['지자기 센서', '지구 자기장', '진행 방향', C.red, C.redL]];
+        ['지자기 센서', '지구 자기장', '기수 방향', C.red, C.redL]];
       s += t(92, 24, '센서', { a: 'm', b: 1, size: 14, c: C.sub }) + t(266, 24, '재는 것', { a: 'm', b: 1, size: 14, c: C.sub }) + t(420, 24, '알아내는 것', { a: 'm', b: 1, size: 14, c: C.sub });
       R.forEach(function (r, i) {
         var y = 40 + i * 43;
@@ -1085,7 +1085,7 @@ var FIGS = (function () {
       }
       var mini = droneSide(0, 0, 44, { pw: 13, skid: false });
       function ban(b) { return b + F.circle(0, 0, 27, { c: C.red, w: 3 }) + line(-19, -19, 19, 19, { c: C.red, w: 3 }); }
-      var s = cell(0, '150m 미만', '넘기면 비행 승인', C.blue, line(-58, -22, 58, -22, { c: C.red, w: 2, dash: '6 4' }) + F.g(mini, { y: 4, s: 0.62 }) + line(-58, 26, 58, 26, { w: 2 }) + arrow(44, 24, 44, -20, { c: C.blue, w: 1.6, head: 8 }));
+      var s = cell(0, '150m 미만', '150m부터 승인', C.blue, line(-58, -22, 58, -22, { c: C.red, w: 2, dash: '6 4' }) + F.g(mini, { y: 4, s: 0.62 }) + line(-58, 26, 58, 26, { w: 2 }) + arrow(44, 24, 44, -20, { c: C.blue, w: 1.6, head: 8 }));
       s += cell(1, '야간 비행 금지', '특별비행승인 필요', C.purple, F.path('M8,-24 A24,24 0 1 0 22,10 A19,19 0 1 1 8,-24 Z', { c: C.purple, fill: C.yellowL, w: 2 }));
       s += cell(2, '눈에 보이는 범위', '벗어나려면 특별비행승인', C.green, F.path('M-34,4 Q0,-26 34,4 Q0,32 -34,4 Z', { c: C.green, fill: C.greenL, w: 2 }) + F.circle(0, 3, 9, { fill: C.green, c: C.ink, w: 1.4 }));
       s += cell(3, '낙하물 투하 금지', '사람 많은 곳 위험 비행도', C.red, ban(F.g(mini, { y: -12, s: 0.55 }) + box(-6, 2, 12, 12, { fill: C.orangeL, c: C.orange, r: 2, w: 1.4 })));

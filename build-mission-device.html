@@ -277,17 +277,20 @@ Lesson.start({
      var s=STEP[si];
      if(!s){ card.querySelector("#qtxt").textContent="완료!"; card.querySelector("#sOpts").innerHTML=""; return }
      card.querySelector("#qtxt").innerHTML=s.t;
-     var box=card.querySelector("#sOpts"); box.innerHTML="";
+     var box=card.querySelector("#sOpts"); box.innerHTML=""; box.dataset.answered="0";
      api.shuffle(s.o.map(function(v,k){return k})).forEach(function(k){
        var b=api.el("button","btn opt",s.o[k]);
        b.addEventListener("click",function(){
+         if(b.disabled || box.dataset.answered==='1') return;
          if(k===s.c){
+           box.dataset.answered='1';
+           box.querySelectorAll('button').forEach(function(btn){btn.disabled=true;});
            card.querySelector("#arm").style.transform="rotate("+s.ang+"deg)";
            card.querySelector("#angv").textContent=s.ang+"°";
            card.querySelector("#dropbox").classList.toggle("open", s.ang>=90);
            api.ok(card.querySelector(".dial"));
            api.say("#m-servo","ok","✅ "+s.w);
-           si++; setTimeout(show,600);
+           si++; setTimeout(function(){ if(card.isConnected) show(); },600);
            if(si>=STEP.length){ api.say("#m-servo","ok","🎉 서보 제어로 투하까지 성공!"); api.done() }
          }else{
            api.bad(b);

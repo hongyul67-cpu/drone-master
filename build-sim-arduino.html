@@ -896,14 +896,15 @@ function makeSeq(cfg){
     var b=document.createElement("button");
     b.className="btn opt"; b.textContent=t;
     b.addEventListener("click",function(){
+      if(b.disabled || cur>=n) return;
       if(t===cfg.list[cur]){
-        b.classList.add("used"); cur++; draw();
+        b.disabled=true; b.classList.add("used"); cur++; draw();
         var fl=$$(".seqslot.filled",slots); FX.ok(fl[fl.length-1]||b);
         if(cur>=n){ say(cfg.msg,"ok","🎉 순서 완벽!"); cfg.done(); }
         else say(cfg.msg,"ok","맞다! 다음 순서는? ("+cur+"/"+n+")");
       }else{
         MISS[cfg.key]++; FX.no(slots); say(cfg.msg,"no","순서가 아니다. 처음부터 다시.");
-        cur=0; draw(); $$(".opt",opts).forEach(function(o){o.classList.remove("used")});
+        cur=0; draw(); $$(".opt",opts).forEach(function(o){o.disabled=false; o.classList.remove("used")});
       }
     });
     opts.appendChild(b);
